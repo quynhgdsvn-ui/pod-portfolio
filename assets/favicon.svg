@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="qBg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="52%" stop-color="#A855F7" />
+      <stop offset="100%" stop-color="#FB923C" />
+    </linearGradient>
+    <linearGradient id="qInner" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141422" />
+      <stop offset="100%" stop-color="#050507" />
+    </linearGradient>
+  </defs>
+  <!-- Outer vibrant gradient squircle border -->
+  <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#qBg)" />
+  <!-- Dark obsidian inner badge -->
+  <rect x="6" y="6" width="52" height="52" rx="14.5" fill="url(#qInner)" />
+  <!-- Bold geometric Q monogram -->
+  <circle cx="31" cy="30" r="13.5" stroke="#FFFFFF" stroke-width="6.5" />
+  <path d="M36.5 36.5L47 47" stroke="url(#qBg)" stroke-width="6.8" stroke-linecap="round" />
+  <!-- Subtle sparkle accent -->
+  <circle cx="46.5" cy="17.5" r="3" fill="#FB923C" />
+</svg>
