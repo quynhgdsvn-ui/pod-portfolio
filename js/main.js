@@ -1,5 +1,5 @@
 /* ============================================================================
-   PERSONALIZED POD PORTFOLIO — BILINGUAL UI, FILTER, BEFORE/AFTER & CUSTOMIZER
+   VISUAL-FIRST POD PORTFOLIO — KINETIC SCROLL, BEFORE/AFTER & MINI CUSTOMIZER
    ============================================================================ */
 
 (() => {
@@ -9,14 +9,8 @@
   let currentLang = localStorage.getItem("pod_portfolio_lang") || DATA.defaultLang || "vi";
   let activeFilter = "all";
 
-  // Interactive Mini Clipart Customizer State (Case Study 01)
-  const customizerState = {
-    hair: "bob", // bob | wavy | bun
-    outfit: "coral", // coral | cream | holiday
-    pet: "corgi" // corgi | golden | cat
-  };
+  const custState = { hair: "bob", outfit: "coral", pet: "corgi" };
 
-  // Helper: pick localized string
   const t = (val) => {
     if (val && typeof val === "object" && ("vi" in val || "en" in val)) {
       return val[currentLang] ?? val.vi ?? val.en;
@@ -24,91 +18,123 @@
     return val ?? "";
   };
 
-  // Helper: nested path lookup in DATA.ui
-  const tPath = (path) => {
-    const parts = path.split(".");
+  const tUi = (path) => {
     let cur = DATA.ui;
-    for (const p of parts) {
-      cur = cur?.[p];
-    }
+    for (const k of path.split(".")) cur = cur?.[k];
     return t(cur);
   };
 
-  /* --------------------------------------------------------------------------
-     1. RENDER ALL SECTIONS FOR CURRENT LANGUAGE
-     -------------------------------------------------------------------------- */
   function renderAll() {
     document.documentElement.lang = currentLang;
     document.title =
       currentLang === "vi"
-        ? `${t(DATA.profile.name)}. — Portfolio Thiết Kế POD Cá Nhân Hóa`
-        : `${t(DATA.profile.name)}. — Personalized POD Designer Portfolio`;
+        ? `${t(DATA.profile.shortName)} — Portfolio Thiết Kế POD`
+        : `${t(DATA.profile.shortName)} — POD Designer Portfolio`;
 
-    // Language switch button states
-    document.querySelectorAll(".lang-switch__btn").forEach((btn) => {
-      btn.classList.toggle("is-active", btn.dataset.lang === currentLang);
+    document.querySelectorAll(".lang-switch__btn").forEach((b) => {
+      b.classList.toggle("is-active", b.dataset.lang === currentLang);
     });
 
-    // Brand & i18n data attributes
-    const navBrandName = document.getElementById("navBrandName");
-    const navRoleBadge = document.getElementById("navRoleBadge");
-    const footerName = document.getElementById("footerName");
-    if (navBrandName) navBrandName.textContent = t(DATA.profile.name);
-    if (navRoleBadge) navRoleBadge.textContent = t(DATA.profile.roleBadge);
-    if (footerName) footerName.textContent = `${t(DATA.profile.name)}.`;
-
     document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const txt = tPath(el.dataset.i18n);
+      const txt = tUi(el.dataset.i18n);
       if (txt) el.textContent = txt;
     });
 
-    // Placeholders
-    const fName = document.getElementById("fName");
-    const fEmail = document.getElementById("fEmail");
-    const fMessage = document.getElementById("fMessage");
-    if (fName) fName.placeholder = t(DATA.ui.form.namePh);
-    if (fEmail) fEmail.placeholder = t(DATA.ui.form.emailPh);
-    if (fMessage) fMessage.placeholder = t(DATA.ui.form.msgPh);
+    // Hero
+    document.getElementById("heroTitleText").textContent = `${t(DATA.profile.heroPrefix)} ${t(DATA.profile.shortName)}`;
+    document.getElementById("heroTagline").textContent = t(DATA.profile.tagline);
+    document.getElementById("heroAvailability").textContent = t(DATA.profile.availability);
+    document.getElementById("heroCtaText").textContent = t(DATA.ui.heroCta);
+    document.getElementById("heroSubCta").textContent = t(DATA.ui.heroSubCta);
 
-    renderHero();
+    document.getElementById("heroMetrics").innerHTML = DATA.ui.metrics
+      .map((m) => `<div class="mini-metric"><strong>${m.val}</strong><span>${t(m.label)}</span></div>`)
+      .join("");
+
+    // Platforms & Dual Marquee
+    document.getElementById("platformsList").innerHTML = DATA.platforms
+      .map((p) => `<span class="platform-chip">${p}</span>`)
+      .join("");
+
+    renderMarquee("marqueeTrack1", DATA.marqueeRow1);
+    renderMarquee("marqueeTrack2", DATA.marqueeRow2);
+
+    // Works Gallery
+    document.getElementById("worksHeading").textContent = t(DATA.ui.worksHeading);
+    document.getElementById("worksHint").textContent = t(DATA.ui.worksHint);
     renderFilters();
     renderWorks();
-    renderCaseStudies();
-    renderWorkflow();
+
+    // About (2 crisp lines only)
+    document.getElementById("aboutHeadingOutline").textContent = t(DATA.ui.aboutHeading);
+    document.getElementById("aboutHeadingFill").textContent = t(DATA.ui.aboutHeading);
+    const lines = DATA.ui.aboutLines[currentLang] || DATA.ui.aboutLines.vi;
+    document.getElementById("aboutCopy").innerHTML = lines
+      .map((line) => `<p>${line.split(" ").map((w) => `<span class="reveal-word">${w}</span>`).join(" ")}</p>`)
+      .join("");
+
+    // 5-Step Workflow
+    document.getElementById("processHeading").textContent = t(DATA.ui.processHeading);
+    document.getElementById("workflowList").innerHTML = DATA.workflow
+      .map(
+        (s) => `
+        <li class="workflow-step is-visible">
+          <div class="workflow-step__num">${s.num}</div>
+          <h3 class="workflow-step__title">${t(s.title)}</h3>
+          <p class="workflow-step__note">${t(s.note)}</p>
+        </li>
+      `
+      )
+      .join("");
+
+    // Sticky Stacking Projects
+    document.getElementById("casesHeading").textContent = t(DATA.ui.casesHeading);
+    document.getElementById("casesHint").textContent = t(DATA.ui.casesHint);
+    renderProjects();
+
+    // Skills & Tools
+    document.getElementById("skillsHeading").textContent = t(DATA.ui.skillsHeading);
     renderSkills();
-    renderAbout();
-    renderContactAndFooter();
+
+    // Contact & Footer
+    document.getElementById("contactTitle").innerHTML = t(DATA.ui.contactTitle).replace(/\n/g, "<br />");
+    document.getElementById("contactNote").textContent = t(DATA.ui.contactNote);
+    document.getElementById("copyEmailBtn").textContent = t(DATA.ui.form.copy);
+    document.getElementById("lblName").textContent = t(DATA.ui.form.name);
+    document.getElementById("lblEmail").textContent = t(DATA.ui.form.email);
+    document.getElementById("lblPhone").textContent = t(DATA.ui.form.phone);
+    document.getElementById("lblMsg").textContent = t(DATA.ui.form.msg);
+    document.getElementById("contactSubmitBtn").textContent = t(DATA.ui.form.send);
+
+    const emailLink = document.getElementById("contactEmailLink");
+    emailLink.textContent = DATA.profile.email;
+    emailLink.href = `mailto:${DATA.profile.email}`;
+
+    document.getElementById("footerBrandText").innerHTML = t(DATA.profile.brandName).replace(" ", "<br />");
+    document.getElementById("footerSocialTitle").textContent = t(DATA.ui.footerSocial);
+    document.getElementById("footerContactTitle").textContent = t(DATA.ui.footerContact);
+    document.getElementById("footerSocials").innerHTML = DATA.profile.socials
+      .map((s) => `<li><a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.label}</a></li>`)
+      .join("");
+    document.getElementById("footerContact").innerHTML = `
+      <li><a href="mailto:${DATA.profile.email}">${DATA.profile.email}</a></li>
+      <li>${DATA.profile.phone}</li>
+      <li>${t(DATA.profile.location)}</li>
+    `;
+    document.getElementById("footerYear").textContent = new Date().getFullYear();
+    document.getElementById("footerCopyrightName").textContent = t(DATA.profile.brandName);
+    document.getElementById("footerNda").textContent = t(DATA.ui.footerNda);
+
+    updateScrollEffects();
   }
 
-  function renderHero() {
-    document.getElementById("heroAvailability").textContent = t(DATA.hero.availability);
-    document.getElementById("heroHeadline").textContent = t(DATA.hero.headline);
-    document.getElementById("heroSubheadline").textContent = t(DATA.hero.subheadline);
-    document.getElementById("heroPrimaryCta").textContent = t(DATA.hero.primaryCta);
-    document.getElementById("heroCvBtn").textContent = t(DATA.hero.secondaryCta);
-
-    document.getElementById("heroTags").innerHTML = DATA.hero.tags
-      .map((tag) => `<span class="tag-pill">${t(tag)}</span>`)
-      .join("");
-
-    // Collage labels
-    document.getElementById("collageMugBadge").textContent = t(DATA.hero.collage.mugBadge);
-    document.getElementById("collageOrnamentBadge").textContent = t(DATA.hero.collage.ornamentBadge);
-    document.getElementById("collageClipartTitle").textContent = t(DATA.hero.collage.clipartTitle);
-    document.getElementById("collageClipartChips").innerHTML = DATA.hero.collage.clipartLayers
-      .map((c) => `<span class="micro-chip">${c}</span>`)
-      .join("");
-
-    // Metrics Strip
-    document.getElementById("metricsStrip").innerHTML = DATA.hero.metrics
+  function renderMarquee(id, items) {
+    document.getElementById(id).innerHTML = [...items, ...items]
       .map(
-        (m) => `
-        <div class="metric-cell">
-          <div class="metric-cell__top">
-            <span class="metric-cell__val">${m.value}</span>
-            <span class="metric-cell__unit">${t(m.unit)}</span>
-          </div>
-          <p class="metric-cell__label">${t(m.label)}</p>
+        (m, idx) => `
+        <div class="marquee-card" data-open-work="${m.id}" role="button" tabindex="0">
+          <img src="${m.src}" alt="${m.title}" loading="${idx < 5 ? "eager" : "lazy"}" decoding="async" />
+          <span class="marquee-card__pill">${m.title} · ${m.note}</span>
         </div>
       `
       )
@@ -116,17 +142,10 @@
   }
 
   function renderFilters() {
-    const bar = document.getElementById("filterBar");
-    bar.innerHTML = DATA.filters
+    document.getElementById("filterBar").innerHTML = DATA.filters
       .map(
         (f) => `
-        <button
-          type="button"
-          role="tab"
-          aria-selected="${f.id === activeFilter}"
-          class="filter-tab ${f.id === activeFilter ? "is-active" : ""}"
-          data-filter="${f.id}"
-        >
+        <button type="button" class="filter-tab ${f.id === activeFilter ? "is-active" : ""}" data-filter="${f.id}">
           ${t(f)}
         </button>
       `
@@ -135,24 +154,20 @@
   }
 
   function renderWorks() {
-    const grid = document.getElementById("worksGrid");
-    const list =
-      activeFilter === "all"
-        ? DATA.works
-        : DATA.works.filter((w) => w.category === activeFilter);
-
-    grid.innerHTML = list
+    const list = activeFilter === "all" ? DATA.works : DATA.works.filter((w) => w.category === activeFilter);
+    document.getElementById("worksGrid").innerHTML = list
       .map(
         (w) => `
-        <article class="work-card" data-open-work="${w.id}" tabindex="0" role="button">
+        <article class="work-card" data-open-work="${w.id}" role="button" tabindex="0">
           <div class="work-card__media">
-            <img src="${w.mockupImage}" alt="${t(w.title)}" loading="lazy" decoding="async" />
-            <span class="work-card__inspect">${t(DATA.ui.modal.inspectBtn)} ⇄</span>
+            <img src="${w.mockup}" alt="${t(w.title)}" loading="lazy" decoding="async" />
+            <span class="work-card__compare">2D ⇄ MOCKUP</span>
           </div>
-          <div class="work-card__body">
-            <span class="work-card__tag">${t(w.tag)}</span>
+          <div class="work-card__footer">
             <h3 class="work-card__title">${t(w.title)}</h3>
-            <p class="work-card__summary">${t(w.summary)}</p>
+            <div class="note-chips">
+              ${w.notes.map((n) => `<span class="note-chip">${n}</span>`).join("")}
+            </div>
           </div>
         </article>
       `
@@ -160,360 +175,211 @@
       .join("");
   }
 
-  /* --------------------------------------------------------------------------
-     MINI INTERACTIVE CLIPART CUSTOMIZER SVG GENERATOR (CASE STUDY 01)
-     -------------------------------------------------------------------------- */
-  function buildCustomizerSvg() {
-    const hairColors = { bob: "#3B261D", wavy: "#D99B43", bun: "#1E1B22" };
-    const outfitColors = { coral: "#E85D4A", cream: "#EADCC8", holiday: "#1F6F54" };
-    const hairColor = hairColors[customizerState.hair];
-    const outfitColor = outfitColors[customizerState.outfit];
-
-    let hairBack = "";
-    let hairFront = "";
-    if (customizerState.hair === "bob") {
-      hairBack = `<path d="M52 72C52 44 108 44 108 72L112 108C112 114 98 118 80 118C62 118 48 114 48 108Z" fill="${hairColor}"/>`;
-      hairFront = `<path d="M55 68C62 50 98 50 105 68C96 60 64 60 55 68Z" fill="${hairColor}"/>`;
-    } else if (customizerState.hair === "wavy") {
-      hairBack = `<path d="M48 72C48 40 112 40 112 72C116 96 118 124 108 134H52C42 124 44 96 48 72Z" fill="${hairColor}"/>`;
-      hairFront = `<path d="M54 68C64 48 96 48 106 68C98 56 66 56 54 68Z" fill="${hairColor}"/>`;
-    } else {
-      hairBack = `<circle cx="80" cy="40" r="15" fill="${hairColor}"/><path d="M55 72C55 46 105 46 105 72Z" fill="${hairColor}"/>`;
-      hairFront = `<path d="M56 68C64 52 96 52 104 68C94 58 66 58 56 68Z" fill="${hairColor}"/>`;
-    }
-
-    let petSvg = "";
-    if (customizerState.pet === "corgi") {
-      petSvg = `
-        <g transform="translate(118, 96)">
-          <ellipse cx="32" cy="54" rx="22" ry="18" fill="#E69A4A"/>
-          <ellipse cx="32" cy="58" rx="14" ry="13" fill="#FFF8EE"/>
-          <polygon points="14,18 22,2 28,20" fill="#E69A4A"/>
-          <polygon points="50,18 42,2 36,20" fill="#E69A4A"/>
-          <circle cx="32" cy="30" r="19" fill="#E69A4A"/>
-          <ellipse cx="32" cy="36" rx="12" ry="11" fill="#FFF8EE"/>
-          <circle cx="25" cy="28" r="2.6" fill="#18181B"/>
-          <circle cx="39" cy="28" r="2.6" fill="#18181B"/>
-          <ellipse cx="32" cy="34" rx="3.4" ry="2.4" fill="#18181B"/>
-          <path d="M28 39Q32 43 36 39" stroke="#18181B" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-        </g>`;
-    } else if (customizerState.pet === "golden") {
-      petSvg = `
-        <g transform="translate(118, 96)">
-          <ellipse cx="32" cy="54" rx="23" ry="19" fill="#E8C27A"/>
-          <ellipse cx="13" cy="34" rx="7" ry="14" fill="#CFA153"/>
-          <ellipse cx="51" cy="34" rx="7" ry="14" fill="#CFA153"/>
-          <circle cx="32" cy="30" r="19" fill="#E8C27A"/>
-          <ellipse cx="32" cy="36" rx="10" ry="8" fill="#F8E7C4"/>
-          <circle cx="25" cy="28" r="2.6" fill="#18181B"/>
-          <circle cx="39" cy="28" r="2.6" fill="#18181B"/>
-          <ellipse cx="32" cy="34" rx="3.8" ry="2.6" fill="#18181B"/>
-          <path d="M27 39Q32 44 37 39" stroke="#18181B" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-        </g>`;
-    } else {
-      petSvg = `
-        <g transform="translate(120, 100)">
-          <ellipse cx="30" cy="52" rx="19" ry="17" fill="#27272A"/>
-          <ellipse cx="30" cy="55" rx="10" ry="11" fill="#FFFFFF"/>
-          <polygon points="14,22 18,4 28,18" fill="#27272A"/>
-          <polygon points="46,22 42,4 32,18" fill="#27272A"/>
-          <circle cx="30" cy="30" r="17" fill="#27272A"/>
-          <ellipse cx="30" cy="36" rx="10" ry="8" fill="#FFFFFF"/>
-          <circle cx="23" cy="28" r="2.5" fill="#FACC15"/>
-          <circle cx="37" cy="28" r="2.5" fill="#FACC15"/>
-          <polygon points="28,33 32,33 30,36" fill="#F472B6"/>
-        </g>`;
-    }
+  /* Compact Live Clipart SVG (inside Project 01 card) */
+  function buildClipartSvg() {
+    const hairC = { bob: "#3B261D", wavy: "#D99B43", bun: "#1E1B22" }[custState.hair];
+    const outC = { coral: "#E85D4A", cream: "#EADCC8", holiday: "#1F6F54" }[custState.outfit];
+    const hairBack =
+      custState.hair === "bob"
+        ? `<path d="M40 58C40 34 86 34 86 58L90 88C90 94 78 96 63 96C48 96 36 94 36 88Z" fill="${hairC}"/>`
+        : custState.hair === "wavy"
+        ? `<path d="M36 58C36 32 90 32 90 58C94 80 96 102 86 112H40C30 102 32 80 36 58Z" fill="${hairC}"/>`
+        : `<circle cx="63" cy="30" r="12" fill="${hairC}"/><path d="M42 58C42 36 84 36 84 58Z" fill="${hairC}"/>`;
+    const pet =
+      custState.pet === "corgi"
+        ? `<g transform="translate(88, 76)"><ellipse cx="26" cy="44" rx="18" ry="15" fill="#E69A4A"/><ellipse cx="26" cy="48" rx="11" ry="10" fill="#FFF8EE"/><polygon points="10,16 17,2 22,18" fill="#E69A4A"/><polygon points="42,16 35,2 30,18" fill="#E69A4A"/><circle cx="26" cy="24" r="15" fill="#E69A4A"/><ellipse cx="26" cy="29" rx="9" ry="8" fill="#FFF8EE"/><circle cx="20" cy="23" r="2.2" fill="#18181B"/><circle cx="32" cy="23" r="2.2" fill="#18181B"/><ellipse cx="26" cy="28" rx="2.8" ry="2" fill="#18181B"/></g>`
+        : custState.pet === "golden"
+        ? `<g transform="translate(88, 76)"><ellipse cx="26" cy="44" rx="18" ry="15" fill="#E8C27A"/><ellipse cx="10" cy="28" rx="5.5" ry="11" fill="#CFA153"/><ellipse cx="42" cy="28" rx="5.5" ry="11" fill="#CFA153"/><circle cx="26" cy="24" r="15" fill="#E8C27A"/><circle cx="20" cy="23" r="2.2" fill="#18181B"/><circle cx="32" cy="23" r="2.2" fill="#18181B"/><ellipse cx="26" cy="28" rx="3" ry="2" fill="#18181B"/></g>`
+        : `<g transform="translate(90, 80)"><ellipse cx="24" cy="42" rx="16" ry="14" fill="#27272A"/><ellipse cx="24" cy="45" rx="8" ry="9" fill="#FFF"/><polygon points="10,18 14,3 22,15" fill="#27272A"/><polygon points="38,18 34,3 26,15" fill="#27272A"/><circle cx="24" cy="24" r="14" fill="#27272A"/><circle cx="18" cy="23" r="2" fill="#FACC15"/><circle cx="30" cy="23" r="2" fill="#FACC15"/><polygon points="22,27 26,27 24,30" fill="#F472B6"/></g>`;
 
     return `
-      <svg class="customizer-svg" viewBox="0 0 210 185" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Soft anchor grid lines -->
-        <line x1="80" y1="12" x2="80" y2="174" stroke="#E85D4A" stroke-opacity="0.16" stroke-dasharray="4 4"/>
-        <line x1="150" y1="12" x2="150" y2="174" stroke="#0D9488" stroke-opacity="0.18" stroke-dasharray="4 4"/>
-        <!-- Character Layer -->
+      <svg viewBox="0 0 156 146" width="108" height="100" fill="none">
         ${hairBack}
-        <!-- Body / Outfit -->
-        <path d="M46 168C46 130 60 116 80 116C100 116 114 130 114 168Z" fill="${outfitColor}"/>
-        ${customizerState.outfit === "holiday" ? `<path d="M62 142H98M66 154H94" stroke="#FDE68A" stroke-width="3" stroke-dasharray="6 4"/>` : ""}
-        <!-- Neck & Face -->
-        <rect x="73" y="102" width="14" height="16" rx="6" fill="#F5CBA7"/>
-        <circle cx="80" cy="80" r="24" fill="#FAD7B8"/>
-        <circle cx="71" cy="80" r="2.7" fill="#18181B"/>
-        <circle cx="89" cy="80" r="2.7" fill="#18181B"/>
-        <circle cx="65" cy="86" r="3.6" fill="#F472B6" fill-opacity="0.35"/>
-        <circle cx="95" cy="86" r="3.6" fill="#F472B6" fill-opacity="0.35"/>
-        <path d="M74 90Q80 95 86 90" stroke="#9A3412" stroke-width="2" fill="none" stroke-linecap="round"/>
-        ${hairFront}
-        <!-- Pet Layer -->
-        ${petSvg}
+        <path d="M34 134C34 104 46 92 63 92C80 92 92 104 92 134Z" fill="${outC}"/>
+        <rect x="57" y="82" width="12" height="12" rx="5" fill="#F5CBA7"/>
+        <circle cx="63" cy="64" r="19" fill="#FAD7B8"/>
+        <circle cx="56" cy="64" r="2.2" fill="#18181B"/>
+        <circle cx="70" cy="64" r="2.2" fill="#18181B"/>
+        <path d="M58 72Q63 76 68 72" stroke="#9A3412" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M44 54C50 40 76 40 82 54C74 47 52 47 44 54Z" fill="${hairC}"/>
+        ${pet}
       </svg>
     `;
   }
 
-  function renderCustomizerMarkup() {
-    const labels =
-      currentLang === "vi"
-        ? {
-            title: "Thử Demo Hệ Thống Clipart Live-Preview",
-            hair: "Kiểu tóc (Hair Layer)",
-            outfit: "Trang phục (Outfit Layer)",
-            pet: "Thú cưng (Pet Layer)",
-            hairs: [
-              { id: "bob", label: "Tóc Bob Nâu" },
-              { id: "wavy", label: "Sóng Vàng" },
-              { id: "bun", label: "Búi Cao Đen" }
-            ],
-            outfits: [
-              { id: "coral", label: "Len Coral" },
-              { id: "cream", label: "Hoodie Kem" },
-              { id: "holiday", label: "Len Noel" }
-            ],
-            pets: [
-              { id: "corgi", label: "Corgi" },
-              { id: "golden", label: "Golden" },
-              { id: "cat", label: "Mèo Tuxedo" }
-            ]
-          }
-        : {
-            title: "Interactive Mini Clipart Preview",
-            hair: "Hair Layer",
-            outfit: "Outfit Layer",
-            pet: "Pet Breed Layer",
-            hairs: [
-              { id: "bob", label: "Brown Bob" },
-              { id: "wavy", label: "Blonde Wavy" },
-              { id: "bun", label: "Black Bun" }
-            ],
-            outfits: [
-              { id: "coral", label: "Coral Knit" },
-              { id: "cream", label: "Cream Hoodie" },
-              { id: "holiday", label: "Holiday Knit" }
-            ],
-            pets: [
-              { id: "corgi", label: "Corgi" },
-              { id: "golden", label: "Golden" },
-              { id: "cat", label: "Tuxedo Cat" }
-            ]
-          };
-
-    return `
-      <div class="customizer-widget" id="customizerWidget">
-        <div class="customizer-stage">
-          <span class="customizer-stage__badge">LIVE LAYER PREVIEW</span>
-          <div id="customizerSvgHost">${buildCustomizerSvg()}</div>
-          <div class="customizer-layers" id="customizerLayerReadout">
-            L1:${customizerState.outfit} · L2:${customizerState.hair} · L3:${customizerState.pet}
-          </div>
-        </div>
-        <div class="customizer-controls">
-          <div class="customizer-controls__title">${labels.title}</div>
-          <div>
-            <span class="cust-group__label">${labels.hair}</span>
-            <div class="cust-pills">
-              ${labels.hairs
-                .map(
-                  (h) =>
-                    `<button type="button" class="cust-pill ${customizerState.hair === h.id ? "is-active" : ""}" data-cust-key="hair" data-cust-val="${h.id}">${h.label}</button>`
-                )
-                .join("")}
-            </div>
-          </div>
-          <div>
-            <span class="cust-group__label">${labels.outfit}</span>
-            <div class="cust-pills">
-              ${labels.outfits
-                .map(
-                  (o) =>
-                    `<button type="button" class="cust-pill ${customizerState.outfit === o.id ? "is-active" : ""}" data-cust-key="outfit" data-cust-val="${o.id}">${o.label}</button>`
-                )
-                .join("")}
-            </div>
-          </div>
-          <div>
-            <span class="cust-group__label">${labels.pet}</span>
-            <div class="cust-pills">
-              ${labels.pets
-                .map(
-                  (p) =>
-                    `<button type="button" class="cust-pill ${customizerState.pet === p.id ? "is-active" : ""}" data-cust-key="pet" data-cust-val="${p.id}">${p.label}</button>`
-                )
-                .join("")}
-            </div>
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
-  function renderCaseStudies() {
-    const list = document.getElementById("caseList");
-    list.innerHTML = DATA.caseStudies
+  function renderProjects() {
+    document.getElementById("projectsStack").innerHTML = DATA.projects
       .map(
-        (cs, idx) => `
-        <article class="case-card ${idx % 2 === 1 ? "case-card--reverse" : ""}">
-          <div class="case-card__visual">
-            ${
-              cs.hasCustomizer
-                ? renderCustomizerMarkup()
-                : `<img class="case-card__img" src="${cs.image}" alt="${t(cs.title)}" loading="lazy" />`
-            }
-          </div>
-          <div class="case-card__content">
-            <span class="case-card__num">PROJECT ${cs.num} · ${t(cs.niche)}</span>
-            <h3 class="case-card__title">${t(cs.title)}</h3>
-            <div class="case-points">
-              <p class="case-point"><strong>${t(DATA.ui.modal.challengeLabel)}:</strong> ${t(cs.challenge)}</p>
-              <p class="case-point"><strong>${t(DATA.ui.modal.solutionLabel)}:</strong> ${t(cs.solution)}</p>
-              <p class="case-point"><strong>${t(DATA.ui.modal.impactLabel)}:</strong> ${t(cs.impact)}</p>
+        (p, idx) => `
+        <article class="project-card" style="--stack-index: ${idx}">
+          <div class="project-card__head">
+            <div class="project-card__meta">
+              <span class="project-card__num">${p.num}</span>
+              <div>
+                <h3 class="project-card__title">${p.title}</h3>
+                <p class="project-card__sub">${t(p.subtitle)}</p>
+              </div>
             </div>
-            <button type="button" class="btn btn--outline" data-open-case="${idx}">
-              ${t(DATA.ui.sections.readCaseBtn)} →
+            <div class="note-chips">
+              ${p.tags.map((tg) => `<span class="note-chip">${tg}</span>`).join("")}
+            </div>
+          </div>
+
+          <div class="project-card__bento">
+            <button type="button" class="project-card__img-btn project-card__main" data-zoom-img="${p.images.main}" data-zoom-title="${p.title}">
+              <img src="${p.images.main}" alt="${p.title}" loading="lazy" decoding="async" />
             </button>
+            <div class="project-card__side">
+              ${
+                p.hasCustomizer
+                  ? `
+                  <div class="mini-cust">
+                    <div class="mini-cust__stage" id="miniCustStage">${buildClipartSvg()}</div>
+                    <div class="mini-cust__controls">
+                      <span class="mini-cust__label">LIVE LAYER DEMO</span>
+                      <div class="mini-cust__row">
+                        <button type="button" class="cust-btn ${custState.hair === "bob" ? "is-active" : ""}" data-ck="hair" data-cv="bob">Bob</button>
+                        <button type="button" class="cust-btn ${custState.hair === "wavy" ? "is-active" : ""}" data-ck="hair" data-cv="wavy">Wavy</button>
+                        <button type="button" class="cust-btn ${custState.hair === "bun" ? "is-active" : ""}" data-ck="hair" data-cv="bun">Bun</button>
+                      </div>
+                      <div class="mini-cust__row">
+                        <button type="button" class="cust-btn ${custState.outfit === "coral" ? "is-active" : ""}" data-ck="outfit" data-cv="coral">Coral</button>
+                        <button type="button" class="cust-btn ${custState.outfit === "cream" ? "is-active" : ""}" data-ck="outfit" data-cv="cream">Cream</button>
+                        <button type="button" class="cust-btn ${custState.outfit === "holiday" ? "is-active" : ""}" data-ck="outfit" data-cv="holiday">Noel</button>
+                      </div>
+                      <div class="mini-cust__row">
+                        <button type="button" class="cust-btn ${custState.pet === "corgi" ? "is-active" : ""}" data-ck="pet" data-cv="corgi">Corgi</button>
+                        <button type="button" class="cust-btn ${custState.pet === "golden" ? "is-active" : ""}" data-ck="pet" data-cv="golden">Golden</button>
+                        <button type="button" class="cust-btn ${custState.pet === "cat" ? "is-active" : ""}" data-ck="pet" data-cv="cat">Cat</button>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" class="project-card__img-btn project-card__sub-img" data-zoom-img="${p.images.sub1}" data-zoom-title="${p.title}">
+                    <img src="${p.images.sub1}" alt="${p.title} variant" loading="lazy" decoding="async" />
+                  </button>
+                `
+                  : `
+                  <button type="button" class="project-card__img-btn project-card__sub-img" data-zoom-img="${p.images.sub1}" data-zoom-title="${p.title}">
+                    <img src="${p.images.sub1}" alt="${p.title} detail 1" loading="lazy" decoding="async" />
+                  </button>
+                  <button type="button" class="project-card__img-btn project-card__sub-img" data-zoom-img="${p.images.sub2}" data-zoom-title="${p.title}">
+                    <img src="${p.images.sub2}" alt="${p.title} detail 2" loading="lazy" decoding="async" />
+                  </button>
+                `
+              }
+            </div>
           </div>
         </article>
-      `
-      )
-      .join("");
-  }
-
-  function renderWorkflow() {
-    document.getElementById("workflowGrid").innerHTML = DATA.workflow
-      .map(
-        (step) => `
-        <li class="workflow-step">
-          <div class="workflow-step__num">${step.num}</div>
-          <h3 class="workflow-step__title">${t(step.title)}</h3>
-          <p class="workflow-step__desc">${t(step.desc)}</p>
-        </li>
       `
       )
       .join("");
   }
 
   function renderSkills() {
-    const grid = document.getElementById("skillsGrid");
-    grid.innerHTML = DATA.skillsColumns
-      .map((col) => {
-        let body = "";
-        if (col.items) {
-          body = `
-            <ul class="skill-list">
-              ${col.items
+    document.getElementById("skillsBento").innerHTML = DATA.skills
+      .map((s) => {
+        if (s.tools) {
+          return `
+            <article class="skill-card">
+              <div class="skill-card__badge">
+                <span class="skill-card__dot" style="background:${s.accent}"></span>
+                <span>${s.badge}</span>
+              </div>
+              ${s.tools
                 .map(
-                  (it) => `
-                <li>
-                  <strong>${t(it.name)}</strong>
-                  <span>${t(it.detail)}</span>
-                </li>
-              `
-                )
-                .join("")}
-            </ul>
-          `;
-        } else if (col.software) {
-          body = `
-            <div class="soft-list">
-              ${col.software
-                .map(
-                  (s) => `
-                <div class="soft-item">
-                  <div class="soft-item__icon" style="color:${s.color}; background:${s.bg}">${s.code}</div>
+                  (tl) => `
+                <div class="tool-row">
+                  <div class="tool-row__icon" style="color:${tl.color}; background:${tl.bg}">${tl.code}</div>
                   <div>
-                    <strong>${s.name}</strong>
-                    <p>${t(s.detail)}</p>
+                    <div class="tool-row__name">${tl.name}</div>
+                    <div class="note-chips">${tl.tags.map((tg) => `<span class="note-chip">${tg}</span>`).join("")}</div>
                   </div>
                 </div>
               `
                 )
                 .join("")}
-            </div>
-            <div class="ai-box">
-              <div class="ai-box__head">
-                <span class="ai-box__title">${t(col.aiBox.title)}</span>
-                <div class="ai-pills">
-                  ${col.aiBox.models.map((m) => `<span class="ai-pill">✦ ${m}</span>`).join("")}
-                </div>
-              </div>
-              <ul class="ai-points">
-                ${col.aiBox.points.map((pt) => `<li>${t(pt)}</li>`).join("")}
-              </ul>
-            </div>
-          `;
-        } else if (col.niches) {
-          const nicheLabel = currentLang === "vi" ? "Niche thế mạnh" : "Winning Niches";
-          const surfLabel = currentLang === "vi" ? "Bề mặt sản phẩm POD" : "Product Surfaces";
-          body = `
-            <div>
-              <div class="chip-group__label">${nicheLabel}</div>
-              <div class="chip-wrap">
-                ${col.niches.map((n) => `<span class="niche-chip">${t(n)}</span>`).join("")}
-              </div>
-            </div>
-            <div>
-              <div class="chip-group__label">${surfLabel}</div>
-              <div class="chip-wrap">
-                ${col.surfaces.map((s) => `<span class="surface-chip">${s}</span>`).join("")}
-              </div>
-            </div>
+            </article>
           `;
         }
-
         return `
-          <article class="skill-col ${col.featured ? "skill-col--featured" : ""}">
-            <div>
-              <div class="skill-col__badge">
-                <span class="skill-col__dot" style="background:${col.accent}"></span>
-                <span>${t(col.badge)}</span>
+          <article class="skill-card skill-card--featured">
+            <div class="ai-bar">
+              <div class="skill-card__badge">
+                <span class="skill-card__dot" style="background:${s.accent}"></span>
+                <span>${s.badge}</span>
               </div>
-              <h3 class="skill-col__title">${t(col.title)}</h3>
+              <div class="ai-models">
+                ${s.models.map((m) => `<span class="ai-pill">✦ ${m}</span>`).join("")}
+              </div>
             </div>
-            ${body}
+            <div class="ai-chips">
+              ${s.chips.map((c) => `<span class="ai-chip">${t(c)}</span>`).join("")}
+            </div>
           </article>
         `;
       })
       .join("");
   }
 
-  function renderAbout() {
-    document.getElementById("aboutGreeting").textContent = t(DATA.about.greeting);
-    document.getElementById("aboutLocation").textContent = t(DATA.profile.location);
-    document.getElementById("aboutBio").textContent = t(DATA.about.bio);
-    document.getElementById("aboutQuote").textContent = t(DATA.about.quote);
+  /* --------------------------------------------------------------------------
+     SCROLL MOTION (60fps rAF)
+     -------------------------------------------------------------------------- */
+  const progressBar = document.getElementById("scrollProgressBar");
+  const aboutSection = document.getElementById("about");
+  const aboutHeadingFill = document.getElementById("aboutHeadingFill");
+  const parallaxEls = Array.from(document.querySelectorAll("[data-parallax]"));
+  let ticking = false;
 
-    document.getElementById("experienceTimeline").innerHTML = DATA.about.experience
-      .map(
-        (exp) => `
-        <div class="timeline-item">
-          <div class="timeline-item__period">${t(exp.period)}</div>
-          <h4 class="timeline-item__role">${t(exp.role)}</h4>
-          <p class="timeline-item__company">${t(exp.company)}</p>
-          <ul class="timeline-item__bullets">
-            ${exp.bullets.map((b) => `<li>${t(b)}</li>`).join("")}
-          </ul>
-        </div>
-      `
-      )
-      .join("");
+  function updateScrollEffects() {
+    ticking = false;
+    const scrollY = window.scrollY;
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressBar && docH > 0) {
+      progressBar.style.width = `${Math.min(100, (scrollY / docH) * 100)}%`;
+    }
+
+    if (aboutSection) {
+      const rect = aboutSection.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const p = Math.max(0, Math.min(1, (vh * 0.85 - rect.top) / (rect.height * 0.72)));
+      if (aboutHeadingFill) {
+        aboutHeadingFill.style.setProperty("--fill-progress", `${Math.min(100, p * 155)}%`);
+      }
+      const words = aboutSection.querySelectorAll(".reveal-word");
+      const lit = Math.floor(p * words.length * 1.25);
+      words.forEach((w, i) => w.classList.toggle("is-lit", i < lit));
+    }
+
+    const vh = window.innerHeight;
+    for (const el of parallaxEls) {
+      const sp = parseFloat(el.dataset.parallax || "0.1");
+      const r = el.getBoundingClientRect();
+      el.style.transform = `translate3d(0, ${-(r.top + r.height / 2 - vh / 2) * sp}px, 0)`;
+    }
   }
 
-  function renderContactAndFooter() {
-    const emailEl = document.getElementById("contactEmail");
-    emailEl.textContent = DATA.profile.email;
-    emailEl.href = `mailto:${DATA.profile.email}`;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateScrollEffects);
+        ticking = true;
+      }
+    },
+    { passive: true }
+  );
 
-    document.getElementById("contactLocation").textContent = t(DATA.profile.location);
-    document.getElementById("contactSocials").innerHTML = DATA.profile.socials
-      .map(
-        (s) =>
-          `<a href="${s.url}" class="social-pill" target="_blank" rel="noopener noreferrer">${s.label} ↗</a>`
-      )
-      .join("");
-
-    document.getElementById("footerDisclaimer").textContent = t(DATA.ui.footerDisclaimer);
+  const heroAvatarWrap = document.getElementById("heroAvatarWrap");
+  if (heroAvatarWrap && window.matchMedia("(pointer: fine)").matches) {
+    document.addEventListener("mousemove", (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 14;
+      const y = (e.clientY / window.innerHeight - 0.5) * 10;
+      heroAvatarWrap.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    });
   }
 
   /* --------------------------------------------------------------------------
-     2. MODALS: WORK BEFORE/AFTER SLIDER, FULL 5-BLOCK CASE STUDY & CV PREVIEW
+     MODALS (BEFORE/AFTER SLIDER + QUICK IMAGE ZOOM)
      -------------------------------------------------------------------------- */
   const modal = document.getElementById("appModal");
   const modalBody = document.getElementById("modalBody");
@@ -529,173 +395,43 @@
     document.body.style.overflow = "";
   }
 
-  function openWorkModal(workId) {
-    const w = DATA.works.find((item) => item.id === workId);
+  function openWorkLightbox(workId) {
+    const w = DATA.works.find((x) => x.id === workId);
     if (!w) return;
-
     openModal(`
-      <div class="work-modal-grid">
+      <div class="modal-grid">
         <div>
           <div class="ba-slider" id="baSlider" style="--pos: 46%">
-            <img class="ba-slider__img" src="${w.mockupImage}" alt="${t(w.title)} Mockup" />
+            <img class="ba-slider__img" src="${w.mockup}" alt="${t(w.title)} Mockup" />
             <div class="ba-slider__before">
-              <img class="ba-slider__img" src="${w.artworkImage}" alt="${t(w.title)} 2D Artwork" />
+              <img class="ba-slider__img" src="${w.artwork}" alt="${t(w.title)} 2D Artwork" />
               <div class="ba-slider__prepress"></div>
             </div>
-            <span class="ba-slider__label ba-slider__label--left">${t(DATA.ui.modal.beforeLabel)}</span>
-            <span class="ba-slider__label ba-slider__label--right">${t(DATA.ui.modal.afterLabel)}</span>
+            <span class="ba-slider__label ba-slider__label--left">${t(DATA.ui.modal.before)}</span>
+            <span class="ba-slider__label ba-slider__label--right">${t(DATA.ui.modal.after)}</span>
             <div class="ba-slider__divider"><div class="ba-slider__handle">⇄</div></div>
-            <input
-              type="range"
-              min="5"
-              max="95"
-              value="46"
-              class="ba-slider__range"
-              id="baRange"
-              aria-label="Compare 2D Artwork and Final Mockup"
-            />
+            <input type="range" min="5" max="95" value="46" class="ba-slider__range" id="baRange" aria-label="Before after slider" />
           </div>
-          <p class="ba-hint">${t(DATA.ui.modal.dragHint)}</p>
+          <p class="ba-hint">${t(DATA.ui.modal.drag)}</p>
         </div>
-
-        <div>
-          <span class="work-card__tag">${t(w.tag)}</span>
-          <h3 class="case-card__title" id="modalHeading" style="margin-top:6px">${t(w.title)}</h3>
-          <div class="modal-meta-pills">
-            <span class="tag-pill">${t(w.role)}</span>
-            <span class="tag-pill">${t(w.product)}</span>
-            <span class="tag-pill">${t(w.niche)}</span>
-          </div>
-
-          <div class="modal-block">
-            <h4>${t(DATA.ui.modal.conceptLabel)}</h4>
-            <p>${t(w.concept)}</p>
-          </div>
-
-          <div class="modal-block">
-            <h4>${t(DATA.ui.modal.customLabel)}</h4>
-            <div class="chip-wrap">
-              ${w.customizations.map((c) => `<span class="niche-chip">${c}</span>`).join("")}
-            </div>
-          </div>
-
-          <div class="modal-block">
-            <h4>${t(DATA.ui.modal.specsLabel)}</h4>
-            <div class="specs-box">${w.printSpecs}</div>
-          </div>
+        <div class="modal-notes">
+          <h3 class="modal-notes__title" id="modalTitle">${t(w.title)}</h3>
+          <div class="note-chips">${w.notes.map((n) => `<span class="note-chip">${n}</span>`).join("")}</div>
+          <div class="note-box"><small>${t(DATA.ui.modal.task)}</small><p>${t(w.taskNote)}</p></div>
+          <div class="note-box"><small>${t(DATA.ui.modal.spec)}</small><p style="font-family:var(--font-mono); font-size:0.76rem">${w.spec}</p></div>
+          <div class="note-box"><small>${t(DATA.ui.modal.custom)}</small><p>${w.custom}</p></div>
         </div>
       </div>
     `);
-
     const range = document.getElementById("baRange");
     const slider = document.getElementById("baSlider");
-    if (range && slider) {
-      range.addEventListener("input", () => {
-        slider.style.setProperty("--pos", `${range.value}%`);
-      });
-    }
-  }
-
-  function openCaseStudyModal(idx) {
-    const cs = DATA.caseStudies[idx];
-    if (!cs) return;
-    const isVi = currentLang === "vi";
-
-    openModal(`
-      <span class="case-card__num">CASE STUDY ${cs.num} · ${t(cs.niche)}</span>
-      <h3 class="case-card__title" id="modalHeading">${t(cs.title)}</h3>
-
-      <div class="cs-overview-bar">
-        <div><small>${isVi ? "Vai trò" : "Role"}</small><strong>${t(cs.overview.role)}</strong></div>
-        <div><small>${isVi ? "Thời gian" : "Timeline"}</small><strong>${t(cs.overview.timeline)}</strong></div>
-        <div><small>${isVi ? "Công cụ" : "Tools"}</small><strong>${cs.overview.tools}</strong></div>
-        <div><small>${isVi ? "Sản phẩm" : "Products"}</small><strong>${cs.overview.products}</strong></div>
-      </div>
-
-      <img src="${cs.image}" alt="${t(cs.title)}" style="width:100%; border-radius:16px; margin-bottom:22px; border:1px solid var(--border)" />
-
-      <div class="modal-block">
-        <h4>01 · ${isVi ? "Bài Toán & Customer Insight" : "Context & Customer Insight"}</h4>
-        <p>${t(cs.challenge)}</p>
-      </div>
-
-      <div class="modal-block">
-        <h4>02 · ${isVi ? "Giải Pháp & Kỹ Thuật Tách Lớp / Prepress" : "System & Art Breakdown"}</h4>
-        <p>${t(cs.solution)}</p>
-        <p style="margin-top:8px">${t(cs.breakdown)}</p>
-      </div>
-
-      <div class="modal-block">
-        <h4>03 · ${isVi ? "Nhân Bản Đa Dòng Sản Phẩm (Multi-SKU Adaptation)" : "Multi-SKU Adaptation"}</h4>
-        <div class="cs-sku-grid">
-          ${cs.multiSku
-            .map(
-              (s) => `
-            <div class="cs-sku-card">
-              <strong>${s.sku}</strong>
-              <span>${t(s.note)}</span>
-            </div>
-          `
-            )
-            .join("")}
-        </div>
-      </div>
-
-      <div class="modal-block">
-        <h4>04 · ${isVi ? "Hiệu Quả & Kết Quả Thực Tế" : "Impact & Outcome"}</h4>
-        <p><strong>${t(cs.impact)}</strong></p>
-      </div>
-    `);
-  }
-
-  function openCvModal() {
-    if (DATA.profile.cvPdfUrl) {
-      window.open(DATA.profile.cvPdfUrl, "_blank", "noopener");
-      return;
-    }
-    const isVi = currentLang === "vi";
-    openModal(`
-      <p class="eyebrow">RESUME / CV PREVIEW</p>
-      <h3 class="case-card__title" id="modalHeading">${t(DATA.profile.fullName)} — Personalized POD Designer</h3>
-      <p style="color:var(--ink-muted); font-size:0.9rem; margin-bottom:18px">
-        ${DATA.profile.email} · ${t(DATA.profile.location)}
-      </p>
-      <div class="modal-block">
-        <h4>${isVi ? "Tóm tắt năng lực" : "Summary"}</h4>
-        <p>${t(DATA.about.bio)}</p>
-      </div>
-      <div class="modal-block">
-        <h4>${isVi ? "Phần mềm & AI Workflow" : "Software & AI Stack"}</h4>
-        <div class="specs-box">2D: Adobe Photoshop, Adobe Illustrator · 3D: Blender · AI: ChatGPT, Codex, Gemini (Prompt Skill & Prompt Style Custom) · POD Specs: Teeinblue / Customily, 300 DPI, Laser Cutlines</div>
-      </div>
-      <div class="modal-block">
-        <h4>${isVi ? "Kinh nghiệm" : "Experience"}</h4>
-        ${DATA.about.experience
-          .map(
-            (e) => `
-          <p style="margin-bottom:10px">
-            <strong>${t(e.role)}</strong> (${t(e.period)}) — ${t(e.company)}
-          </p>
-        `
-          )
-          .join("")}
-      </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:20px">
-        <button type="button" class="btn btn--primary" onclick="window.print()">
-          ${isVi ? "In / Lưu thành PDF" : "Print / Save as PDF"}
-        </button>
-        <a href="#contact" class="btn btn--outline" data-close-modal>
-          ${isVi ? "Liên hệ trao đổi" : "Contact Me"}
-        </a>
-      </div>
-    `);
+    range?.addEventListener("input", () => slider.style.setProperty("--pos", `${range.value}%`));
   }
 
   /* --------------------------------------------------------------------------
-     3. GLOBAL EVENTS
+     EVENTS
      -------------------------------------------------------------------------- */
   document.addEventListener("click", (e) => {
-    // Language switch
     const langBtn = e.target.closest("[data-lang]");
     if (langBtn) {
       currentLang = langBtn.dataset.lang;
@@ -704,7 +440,6 @@
       return;
     }
 
-    // Filter tabs
     const filterBtn = e.target.closest("[data-filter]");
     if (filterBtn) {
       activeFilter = filterBtn.dataset.filter;
@@ -713,88 +448,67 @@
       return;
     }
 
-    // Interactive Mini Clipart Customizer pills
-    const custBtn = e.target.closest("[data-cust-key]");
+    const custBtn = e.target.closest("[data-ck]");
     if (custBtn) {
-      const key = custBtn.dataset.custKey;
-      const val = custBtn.dataset.custVal;
-      customizerState[key] = val;
-      const svgHost = document.getElementById("customizerSvgHost");
-      const readout = document.getElementById("customizerLayerReadout");
-      if (svgHost) svgHost.innerHTML = buildCustomizerSvg();
-      if (readout) {
-        readout.textContent = `L1:${customizerState.outfit} · L2:${customizerState.hair} · L3:${customizerState.pet}`;
-      }
-      custBtn.parentElement.querySelectorAll(".cust-pill").forEach((b) => {
-        b.classList.toggle("is-active", b === custBtn);
-      });
+      custState[custBtn.dataset.ck] = custBtn.dataset.cv;
+      const stage = document.getElementById("miniCustStage");
+      if (stage) stage.innerHTML = buildClipartSvg();
+      custBtn.parentElement.querySelectorAll(".cust-btn").forEach((b) => b.classList.toggle("is-active", b === custBtn));
       return;
     }
 
-    // Open Work Modal (from gallery card or hero collage)
-    const workTrigger = e.target.closest("[data-open-work], [data-quick-work]");
-    if (workTrigger) {
-      const id = workTrigger.dataset.openWork || workTrigger.dataset.quickWork;
-      openWorkModal(id);
+    const workCard = e.target.closest("[data-open-work]");
+    if (workCard) {
+      openWorkLightbox(workCard.dataset.openWork);
       return;
     }
 
-    // Open Full Case Study Modal
-    const caseTrigger = e.target.closest("[data-open-case]");
-    if (caseTrigger) {
-      openCaseStudyModal(Number(caseTrigger.dataset.openCase));
+    const zoomBtn = e.target.closest("[data-zoom-img]");
+    if (zoomBtn) {
+      openModal(`
+        <h3 class="modal-notes__title" id="modalTitle" style="margin-bottom:12px">${zoomBtn.dataset.zoomTitle}</h3>
+        <img src="${zoomBtn.dataset.zoomImg}" alt="${zoomBtn.dataset.zoomTitle}" style="width:100%; max-height:74vh; object-fit:contain; border-radius:16px" />
+      `);
       return;
     }
 
-    // Close Modal
-    if (e.target.closest("[data-close-modal]")) {
-      closeModal();
-    }
+    if (e.target.closest("[data-close-modal]")) closeModal();
   });
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !modal.hidden) closeModal();
   });
 
-  // CV Buttons
-  document.getElementById("heroCvBtn")?.addEventListener("click", openCvModal);
-  document.getElementById("mobileCvBtn")?.addEventListener("click", openCvModal);
-
-  // Mobile Menu Toggle
+  // Mobile Menu
   const navBurger = document.getElementById("navBurger");
   const mobileMenu = document.getElementById("mobileMenu");
-  if (navBurger && mobileMenu) {
-    navBurger.addEventListener("click", () => {
-      const open = !mobileMenu.hidden;
-      mobileMenu.hidden = open;
-      navBurger.setAttribute("aria-expanded", String(!open));
-    });
-    mobileMenu.querySelectorAll("a, button").forEach((el) => {
-      el.addEventListener("click", () => {
-        mobileMenu.hidden = true;
-        navBurger.setAttribute("aria-expanded", "false");
-      });
-    });
-  }
+  navBurger?.addEventListener("click", () => {
+    const open = !mobileMenu.hidden;
+    mobileMenu.hidden = open;
+    navBurger.setAttribute("aria-expanded", String(!open));
+  });
+  mobileMenu?.querySelectorAll("a").forEach((a) =>
+    a.addEventListener("click", () => {
+      mobileMenu.hidden = true;
+      navBurger.setAttribute("aria-expanded", "false");
+    })
+  );
 
-  // Toast & Copy Email
+  // Toast, Copy Email & Contact Form
   const toast = document.getElementById("toast");
   let toastTimer = null;
   function showToast(msg) {
     toast.textContent = msg;
     toast.classList.add("is-open");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove("is-open"), 2600);
+    toastTimer = setTimeout(() => toast.classList.remove("is-open"), 2400);
   }
 
   document.getElementById("copyEmailBtn")?.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(DATA.profile.email);
-    } catch {}
-    showToast(`${t(DATA.ui.form.copiedToast)}: ${DATA.profile.email}`);
+    try { await navigator.clipboard.writeText(DATA.profile.email); } catch {}
+    showToast(`${t(DATA.ui.form.copied)}: ${DATA.profile.email}`);
   });
 
-  // Contact Form
   const form = document.getElementById("contactForm");
   const formStatus = document.getElementById("formStatus");
   const submitBtn = document.getElementById("contactSubmitBtn");
@@ -803,13 +517,12 @@
     e.preventDefault();
     if (!form.checkValidity()) {
       formStatus.classList.add("is-error");
-      formStatus.textContent = t(DATA.ui.form.validationErr);
+      formStatus.textContent = t(DATA.ui.form.err);
       return;
     }
-
     formStatus.classList.remove("is-error");
     submitBtn.disabled = true;
-    submitBtn.textContent = t(DATA.ui.form.sendingBtn);
+    submitBtn.textContent = t(DATA.ui.form.sending);
 
     if (DATA.profile.formspreeEndpoint) {
       try {
@@ -818,7 +531,7 @@
           body: new FormData(form),
           headers: { Accept: "application/json" }
         });
-        if (!res.ok) throw new Error("Failed");
+        if (!res.ok) throw new Error();
         formStatus.textContent = t(DATA.ui.form.liveOk);
         form.reset();
         showToast("✓");
@@ -830,25 +543,11 @@
       await new Promise((r) => setTimeout(r, 380));
       formStatus.textContent = t(DATA.ui.form.demoOk);
       form.reset();
+      showToast("✨");
     }
-
     submitBtn.disabled = false;
-    submitBtn.textContent = t(DATA.ui.form.submitBtn);
+    submitBtn.textContent = t(DATA.ui.form.send);
   });
 
-  // Top Scroll Progress
-  const progressBar = document.getElementById("scrollProgressBar");
-  window.addEventListener(
-    "scroll",
-    () => {
-      const h = document.documentElement.scrollHeight - window.innerHeight;
-      if (progressBar && h > 0) {
-        progressBar.style.width = `${Math.min(100, (window.scrollY / h) * 100)}%`;
-      }
-    },
-    { passive: true }
-  );
-
-  // Initial render
   renderAll();
 })();
