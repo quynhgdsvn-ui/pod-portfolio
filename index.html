@@ -3,405 +3,327 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QUỲNH — Portfolio Thiết Kế POD</title>
+  <title>Quỳnh. — Personalized POD Designer Portfolio</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
   <meta
     name="description"
-    content="Portfolio của Designer chuyên Print-on-Demand (POD): thiết kế T-Shirt Graphic, Tumbler Wrap, Wall Art, Sticker và bộ Mockup tối ưu chuyển đổi."
+    content="Portfolio Personalized POD Designer: Hệ thống Clipart cá nhân hóa, Ly sứ 3D Inflated, Ornament 2 lớp gỗ/acrylic, Apparel DTG/AOP & quy trình thiết kế ứng dụng AI."
   />
 
-  <!-- Google Fonts: Unbounded (ultra-bold display + Vietnamese support) & Plus Jakarta Sans -->
+  <!-- Google Fonts: Bricolage Grotesque (editorial display + full Vietnamese), Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Unbounded:wght@700;800;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
 
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <!-- Subtle Top Progress Indicator -->
+  <!-- Subtle Reading Progress Bar -->
   <div class="scroll-progress" aria-hidden="true">
     <div class="scroll-progress__bar" id="scrollProgressBar"></div>
   </div>
 
-  <!-- NAVIGATION -->
+  <!-- ============================================================
+       0. STICKY NAVIGATION BAR
+       ============================================================ -->
   <header class="site-header" id="siteHeader">
-    <nav class="nav container" aria-label="Điều hướng chính">
-      <a href="#about" class="nav__link">GIỚI THIỆU</a>
-      <a href="#skills" class="nav__link">KỸ NĂNG</a>
-      <a href="#services" class="nav__link">DỊCH VỤ</a>
-      <a href="#projects" class="nav__link">DỰ ÁN</a>
-      <a href="#contact" class="nav__link">LIÊN HỆ</a>
+    <div class="nav container">
+      <a href="#top" class="brand" aria-label="Home">
+        <span class="brand__mark" aria-hidden="true">Q</span>
+        <span class="brand__text">
+          <strong id="navBrandName">Quỳnh</strong><span class="brand__dot">.</span>
+          <small id="navRoleBadge">POD Designer</small>
+        </span>
+      </a>
 
-      <button
-        class="nav__burger"
-        id="navBurger"
-        type="button"
-        aria-label="Mở menu"
-        aria-expanded="false"
-      >
-        <span></span>
-        <span></span>
-      </button>
-    </nav>
+      <nav class="nav__links" aria-label="Primary navigation">
+        <a href="#works" class="nav__link" data-i18n="nav.works">Dự án</a>
+        <a href="#case-studies" class="nav__link" data-i18n="nav.caseStudies">Case Studies</a>
+        <a href="#process" class="nav__link" data-i18n="nav.process">Quy trình</a>
+        <a href="#skills" class="nav__link" data-i18n="nav.skills">Kỹ năng</a>
+        <a href="#about" class="nav__link" data-i18n="nav.about">Giới thiệu</a>
+      </nav>
+
+      <div class="nav__actions">
+        <!-- Bilingual VI | EN Switch -->
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-switch__btn is-active" data-lang="vi">VI</button>
+          <button type="button" class="lang-switch__btn" data-lang="en">EN</button>
+        </div>
+
+        <a href="#contact" class="btn btn--primary btn--sm" data-i18n="nav.contactBtn">Liên hệ</a>
+
+        <button
+          class="nav__burger"
+          id="navBurger"
+          type="button"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
     <div class="mobile-menu" id="mobileMenu" hidden>
-      <a href="#about" class="mobile-menu__link">GIỚI THIỆU</a>
-      <a href="#skills" class="mobile-menu__link">KỸ NĂNG</a>
-      <a href="#services" class="mobile-menu__link">DỊCH VỤ</a>
-      <a href="#projects" class="mobile-menu__link">DỰ ÁN</a>
-      <a href="#contact" class="mobile-menu__link">LIÊN HỆ</a>
+      <a href="#works" class="mobile-menu__link" data-i18n="nav.works">Dự án</a>
+      <a href="#case-studies" class="mobile-menu__link" data-i18n="nav.caseStudies">Case Studies</a>
+      <a href="#process" class="mobile-menu__link" data-i18n="nav.process">Quy trình</a>
+      <a href="#skills" class="mobile-menu__link" data-i18n="nav.skills">Kỹ năng</a>
+      <a href="#about" class="mobile-menu__link" data-i18n="nav.about">Giới thiệu</a>
+      <div class="mobile-menu__actions">
+        <a href="#contact" class="btn btn--primary" data-i18n="nav.contactBtn">Liên hệ</a>
+        <button type="button" class="btn btn--ghost" id="mobileCvBtn" data-i18n="nav.cvBtn">Tải CV</button>
+      </div>
     </div>
   </header>
 
-  <main>
+  <main id="top">
     <!-- ============================================================
-         HERO SECTION (DARK)
+         1. HERO SECTION (2-COLUMN + VISUAL COLLAGE + 4-METRIC STRIP)
          ============================================================ -->
-    <section class="hero" id="top">
-      <div class="hero__inner container">
-        <h1 class="hero__title" aria-label="Chào, mình là Quỳnh">
-          <span class="hero__title-text" id="heroTitleText">CHÀO, MÌNH LÀ QUỲNH</span>
-        </h1>
-
-        <div class="hero__stage">
-          <!-- Left Tagline -->
-          <div class="hero__left">
-            <p class="hero__tagline" id="heroTagline"></p>
-            <div class="hero__pill-meta">
+    <section class="hero">
+      <div class="container">
+        <div class="hero__grid">
+          <!-- Left Column (55%) -->
+          <div class="hero__content">
+            <div class="availability-pill">
               <span class="status-dot" aria-hidden="true"></span>
               <span id="heroAvailability"></span>
             </div>
+
+            <h1 class="hero__title" id="heroHeadline"></h1>
+            <p class="hero__sub" id="heroSubheadline"></p>
+
+            <div class="hero__tags" id="heroTags"></div>
+
+            <div class="hero__ctas">
+              <a href="#works" class="btn btn--primary" id="heroPrimaryCta"></a>
+              <button type="button" class="btn btn--outline" id="heroCvBtn"></button>
+            </div>
           </div>
 
-          <!-- Center 3D Avatar Bust -->
-          <div class="hero__avatar-wrap" id="heroAvatarWrap">
-            <div class="hero__avatar-glow" aria-hidden="true"></div>
-            <img
-              id="heroAvatar"
-              class="hero__avatar"
-              src="assets/images/hero-avatar.jpg"
-              alt="3D Designer Portrait"
-              width="600"
-              height="600"
-              decoding="async"
-            />
-          </div>
+          <!-- Right Column (45% — Visual Showcase Collage) -->
+          <div class="hero__collage" id="heroCollage">
+            <div class="collage-top">
+              <figure class="collage-card collage-card--tall" data-quick-work="mug-3d">
+                <img id="collageMugImg" src="assets/images/mug-3d-inflated.jpg" alt="3D Inflated Effect Mug Mockup" />
+                <figcaption class="collage-card__pill" id="collageMugBadge">3D Inflated Mug</figcaption>
+              </figure>
+              <figure class="collage-card collage-card--tall" data-quick-work="ornament-2layer">
+                <img id="collageOrnamentImg" src="assets/images/ornament-2layer.jpg" alt="2-Layer Wood and Acrylic Ornament" />
+                <figcaption class="collage-card__pill" id="collageOrnamentBadge">2-Layer Ornament</figcaption>
+              </figure>
+            </div>
 
-          <!-- Right CTA -->
-          <div class="hero__right">
-            <a href="#contact" class="btn-gradient btn-gradient--hero">
-              <span>LIÊN HỆ NGAY</span>
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-            <a href="#projects" class="hero__sub-link">Xem các Case Study POD ↓</a>
+            <figure class="collage-card collage-card--wide" data-quick-work="clipart-pets">
+              <img id="collageClipartImg" src="assets/images/clipart-system.jpg" alt="Personalized Pet Clipart System Preview" />
+              <div class="collage-card__footer">
+                <span class="collage-card__title" id="collageClipartTitle"></span>
+                <div class="collage-card__chips" id="collageClipartChips"></div>
+              </div>
+            </figure>
           </div>
         </div>
+
+        <!-- Key Metrics Strip (4 Columns) -->
+        <div class="metrics-strip" id="metricsStrip" aria-label="Key experience metrics"></div>
       </div>
     </section>
 
     <!-- ============================================================
-         PLATFORMS STRIP & DUAL-ROW POD GALLERY MARQUEE (DARK)
+         2. SELECTED WORKS (FILTERABLE GALLERY + BEFORE/AFTER MODAL)
          ============================================================ -->
-    <section class="showcase" id="showcase" aria-label="POD Platforms and Artwork Showcase">
-      <div class="platforms container" id="platformsList"></div>
-
-      <div class="gallery-marquee" aria-label="Featured POD Designs">
-        <div class="marquee-track marquee-track--left" id="galleryTrack1"></div>
-        <div class="marquee-track marquee-track--right" id="galleryTrack2"></div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         ABOUT ME SECTION (DARK + STROKE-TO-FILL & FLOATING 3D)
-         ============================================================ -->
-    <section class="about" id="about">
-      <!-- Floating 3D Objects -->
-      <img
-        id="decorChrome"
-        class="about__decor about__decor--tl"
-        src="assets/images/decor-chrome.jpg"
-        alt=""
-        aria-hidden="true"
-        data-parallax="0.18"
-      />
-      <img
-        id="decorFlower"
-        class="about__decor about__decor--mr"
-        src="assets/images/decor-flower.jpg"
-        alt=""
-        aria-hidden="true"
-        data-parallax="-0.15"
-      />
-
-      <!-- Glossy 3D Heart Accent (SVG with 3D specular shading) -->
-      <div class="about__decor about__decor--bl about__heart" aria-hidden="true" data-parallax="0.12">
-        <svg viewBox="0 0 160 150" fill="none">
-          <defs>
-            <radialGradient id="heartGrad" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#FF6B8B" />
-              <stop offset="45%" stop-color="#E11D48" />
-              <stop offset="100%" stop-color="#7F0924" />
-            </radialGradient>
-            <radialGradient id="heartSpec" cx="32%" cy="28%" r="25%">
-              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85" />
-              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
-            </radialGradient>
-          </defs>
-          <path
-            d="M80 138C76 135 16 96 16 50C16 26 34 10 55 10C68 10 76 17 80 25C84 17 92 10 105 10C126 10 144 26 144 50C144 96 84 135 80 138Z"
-            fill="url(#heartGrad)"
-          />
-          <ellipse cx="48" cy="40" rx="22" ry="15" transform="rotate(-24 48 40)" fill="url(#heartSpec)" />
-        </svg>
-      </div>
-
-      <!-- Glossy 3D Swatch Prism Accent -->
-      <div class="about__decor about__decor--tr about__orb" aria-hidden="true" data-parallax="-0.2">
-        <svg viewBox="0 0 140 140" fill="none">
-          <defs>
-            <linearGradient id="orbGrad" x1="15%" y1="10%" x2="85%" y2="90%">
-              <stop offset="0%" stop-color="#60A5FA" />
-              <stop offset="50%" stop-color="#8B5CF6" />
-              <stop offset="100%" stop-color="#EC4899" />
-            </linearGradient>
-          </defs>
-          <rect x="22" y="22" width="96" height="96" rx="28" transform="rotate(18 70 70)" fill="url(#orbGrad)" />
-          <rect x="34" y="34" width="38" height="18" rx="9" transform="rotate(-12 53 43)" fill="#fff" fill-opacity="0.45" />
-        </svg>
-      </div>
-
-      <div class="about__inner container">
-        <div class="about__heading-wrap" id="aboutHeadingWrap">
-          <h2 class="about__heading about__heading--outline" aria-hidden="true">VỀ MÌNH</h2>
-          <h2 class="about__heading about__heading--fill" id="aboutHeadingFill">VỀ MÌNH</h2>
-        </div>
-
-        <div class="about__copy" id="aboutCopy"></div>
-
-        <div class="about__cta">
-          <a href="#contact" class="btn-gradient">
-            <span>LIÊN HỆ NGAY</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         SKILLS & DESIGN TOOLS SECTION (DARK BENTO GRID)
-         ============================================================ -->
-    <section class="skills" id="skills" aria-labelledby="skillsTitle">
+    <section class="section" id="works">
       <div class="container">
-        <div class="skills__header">
+        <div class="section-head">
           <div>
-            <p class="skills__eyebrow">TOOLKIT & AI WORKFLOW</p>
-            <h2 class="skills__title" id="skillsTitle">KỸ NĂNG & CÔNG CỤ</h2>
+            <p class="eyebrow" data-i18n="sections.worksEyebrow">SELECTED WORKS</p>
+            <h2 class="section-title" data-i18n="sections.worksTitle">Dự Án Tiêu Biểu</h2>
           </div>
-          <p class="skills__subtitle" id="skillsSubtitle"></p>
+          <p class="section-sub" data-i18n="sections.worksSubtitle"></p>
         </div>
 
-        <div class="skills__bento" id="skillsBento"></div>
+        <!-- Filter Tabs -->
+        <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter POD works"></div>
+
+        <!-- Works Grid -->
+        <div class="works-grid" id="worksGrid"></div>
       </div>
     </section>
 
     <!-- ============================================================
-         SERVICES SECTION (LIGHT ROUNDED SHEET)
+         3. FEATURED CASE STUDIES (DEEP-DIVE + LIVE CLIPART WIDGET)
          ============================================================ -->
-    <section class="sheet sheet--light services" id="services">
+    <section class="section section--tinted" id="case-studies">
       <div class="container">
-        <div class="services__header">
-          <h2 class="services__title" id="servicesTitle">DỊCH VỤ</h2>
-          <p class="services__subtitle">Thiết kế chuẩn file in 300 DPI tối ưu chuyển đổi cho các shop POD</p>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-i18n="sections.caseEyebrow">DEEP-DIVE BREAKDOWN</p>
+            <h2 class="section-title" data-i18n="sections.caseTitle">Featured Case Studies</h2>
+          </div>
+          <p class="section-sub" data-i18n="sections.caseSubtitle"></p>
         </div>
 
-        <ol class="services__list" id="servicesList"></ol>
+        <div class="case-list" id="caseList"></div>
       </div>
     </section>
 
     <!-- ============================================================
-         PROJECTS SECTION (DARK ROUNDED SHEET + STICKY STACKING CARDS)
+         4. POD WORKFLOW (5 STEPS HORIZONTAL ON DESKTOP)
          ============================================================ -->
-    <section class="sheet sheet--dark projects" id="projects">
+    <section class="section" id="process">
       <div class="container">
-        <div class="projects__header">
-          <h2 class="projects__title">DỰ ÁN</h2>
-          <p class="projects__hint">Cuộn để xem từng thẻ · Bấm vào ảnh để xem chi tiết Mockup</p>
+        <div class="section-head section-head--center">
+          <p class="eyebrow" data-i18n="sections.processEyebrow">POD WORKFLOW</p>
+          <h2 class="section-title" data-i18n="sections.processTitle"></h2>
         </div>
 
-        <div class="projects__stack" id="projectsStack"></div>
+        <ol class="workflow-grid" id="workflowGrid"></ol>
       </div>
     </section>
 
     <!-- ============================================================
-         CONTACT SECTION — "LET'S GET IN TOUCH" (LIGHT ROUNDED SHEET)
+         5. SKILLS, TOOLS & POD EXPERTISE (3-COLUMN BENTO)
          ============================================================ -->
-    <section class="sheet sheet--light contact" id="contact">
-      <!-- Subtle Floating 3D Edge Accents -->
-      <div class="contact__accent contact__accent--left" aria-hidden="true" data-parallax="0.14">
-        <svg viewBox="0 0 180 220" fill="none">
-          <defs>
-            <linearGradient id="cBlob1" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#A855F7" />
-              <stop offset="100%" stop-color="#6366F1" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M40 30C90 5 155 45 148 105C141 165 82 212 36 196C-10 180 -10 55 40 30Z"
-            fill="url(#cBlob1)"
-          />
-          <ellipse cx="75" cy="70" rx="22" ry="38" transform="rotate(-18 75 70)" fill="#fff" fill-opacity="0.28" />
-        </svg>
-      </div>
-      <div class="contact__accent contact__accent--right" aria-hidden="true" data-parallax="-0.16">
-        <svg viewBox="0 0 160 160" fill="none">
-          <defs>
-            <linearGradient id="cBlob2" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#FACC15" />
-              <stop offset="55%" stop-color="#FB923C" />
-              <stop offset="100%" stop-color="#EC4899" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M92 14L142 74L72 146L58 92L16 80L92 14Z"
-            fill="url(#cBlob2)"
-          />
-        </svg>
-      </div>
-
-      <div class="container contact__grid">
-        <div class="contact__info">
-          <h2 class="contact__title">LIÊN HỆ<br />VỚI<br />MÌNH</h2>
-          <div class="contact__email-wrap">
-            <a href="mailto:hello@quynhpod.studio" class="contact__email" id="contactEmailLink">
-              hello@quynhpod.studio
-            </a>
-            <button type="button" class="copy-btn" id="copyEmailBtn" title="Sao chép email">
-              Sao chép
-            </button>
+    <section class="section section--tinted" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-i18n="sections.skillsEyebrow">SKILLS & TOOLKIT</p>
+            <h2 class="section-title" data-i18n="sections.skillsTitle"></h2>
           </div>
-          <p class="contact__note">
-            Bạn đang tìm Designer POD cho shop Etsy, bộ sưu tập Shopify hay mùa bán hàng Q4?
-            Để lại lời nhắn — mình thường phản hồi trong vòng 12 giờ.
-          </p>
         </div>
 
-        <form class="contact__form" id="contactForm" novalidate>
-          <div class="field">
-            <label for="fullName">Họ và tên</label>
-            <input type="text" id="fullName" name="name" placeholder="Tên của bạn" required />
-          </div>
+        <div class="skills-grid" id="skillsGrid"></div>
+      </div>
+    </section>
 
-          <div class="field-row">
-            <div class="field">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="ban@thuonghieu.com" required />
+    <!-- ============================================================
+         6. ABOUT ME & EXPERIENCE (2-COLUMN EDITORIAL)
+         ============================================================ -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-i18n="sections.aboutEyebrow">ABOUT & EXPERIENCE</p>
+            <h2 class="section-title" data-i18n="sections.aboutTitle"></h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <!-- Left: Avatar + Bio + Quote -->
+          <div class="about-card">
+            <div class="about-card__top">
+              <img
+                id="aboutAvatar"
+                class="about-card__avatar"
+                src="assets/images/hero-avatar.jpg"
+                alt="Portrait of Quynh"
+              />
+              <div>
+                <h3 class="about-card__greeting" id="aboutGreeting"></h3>
+                <p class="about-card__role" id="aboutLocation"></p>
+              </div>
             </div>
-            <div class="field">
-              <label for="phone">Số điện thoại / Zalo</label>
-              <input type="tel" id="phone" name="phone" placeholder="+84 ..." />
+            <p class="about-card__bio" id="aboutBio"></p>
+            <blockquote class="about-card__quote" id="aboutQuote"></blockquote>
+          </div>
+
+          <!-- Right: Experience Timeline -->
+          <div class="exp-panel">
+            <h3 class="exp-panel__title" data-i18n="sections.expTitle">Kinh Nghiệm Làm Việc</h3>
+            <div class="timeline" id="experienceTimeline"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         7. CONTACT SECTION (WARM EDITORIAL CARD)
+         ============================================================ -->
+    <section class="section section--tinted contact-section" id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-card__info">
+            <p class="eyebrow">CONTACT</p>
+            <h2 class="contact-card__title" data-i18n="sections.contactTitle"></h2>
+            <p class="contact-card__sub" data-i18n="sections.contactSubtitle"></p>
+
+            <div class="contact-direct">
+              <div class="contact-row">
+                <span class="contact-row__icon" aria-hidden="true">✉</span>
+                <a href="mailto:hello@quynhpod.studio" class="contact-row__link" id="contactEmail">
+                  hello@quynhpod.studio
+                </a>
+                <button type="button" class="copy-pill" id="copyEmailBtn" data-i18n="form.copyBtn">Sao chép</button>
+              </div>
+
+              <div class="contact-row">
+                <span class="contact-row__icon" aria-hidden="true">📍</span>
+                <span id="contactLocation"></span>
+              </div>
+
+              <div class="contact-socials" id="contactSocials"></div>
             </div>
           </div>
 
-          <div class="field">
-            <label for="message">Nội dung dự án</label>
-            <textarea
-              id="message"
-              name="message"
-              rows="3"
-              placeholder="Chia sẻ về niche POD, loại sản phẩm (T-Shirt, Tumbler, Wall Art...) và tiến độ bạn mong muốn"
-              required
-            ></textarea>
-          </div>
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="field">
+              <label for="fName" data-i18n="form.nameLabel"></label>
+              <input type="text" id="fName" name="name" required />
+            </div>
 
-          <button type="submit" class="btn-outline-dark" id="contactSubmitBtn">
-            GỬI TIN NHẮN
-          </button>
-          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-        </form>
+            <div class="field">
+              <label for="fEmail" data-i18n="form.emailLabel"></label>
+              <input type="email" id="fEmail" name="email" required />
+            </div>
+
+            <div class="field">
+              <label for="fMessage" data-i18n="form.msgLabel"></label>
+              <textarea id="fMessage" name="message" rows="4" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--full" id="contactSubmitBtn" data-i18n="form.submitBtn"></button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
       </div>
     </section>
   </main>
 
   <!-- ============================================================
-       FOOTER (DARK ROUNDED SHEET + COLORFUL GEOMETRIC BANNER)
+       FOOTER (NDA / COMMERCIAL DISCLAIMER)
        ============================================================ -->
-  <footer class="sheet sheet--dark footer">
-    <div class="container footer__top">
-      <div class="footer__brand">
-        <a href="#top" class="footer__brand-text" id="footerBrandText">QUYNH<br />STUDIO</a>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <span class="brand__mark brand__mark--sm" aria-hidden="true">Q</span>
+        <strong id="footerName">Quỳnh.</strong>
       </div>
-
-      <div class="footer__columns">
-        <div class="footer__col">
-          <h3 class="footer__col-title">MẠNG XÃ HỘI</h3>
-          <ul class="footer__list" id="footerSocials"></ul>
-        </div>
-        <div class="footer__col">
-          <h3 class="footer__col-title">LIÊN HỆ</h3>
-          <ul class="footer__list" id="footerContact"></ul>
-        </div>
-      </div>
-    </div>
-
-    <!-- Bold Colorful Geometric Graphic Banner (Signature Footer Element) -->
-    <div class="footer__graphic" aria-hidden="true">
-      <svg viewBox="0 0 1200 132" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Geometric pop shapes matching the colorful bottom strip -->
-        <g transform="translate(18, 12)">
-          <!-- X Star Purple -->
-          <path d="M8 16L36 54L8 92L32 108L56 74L80 108L104 92L76 54L104 16L80 0L56 34L32 0Z" fill="#8B5CF6"/>
-          <!-- 4-Dot Grid Violet -->
-          <circle cx="144" cy="30" r="22" fill="#A78BFA"/>
-          <circle cx="192" cy="30" r="22" fill="#A78BFA"/>
-          <circle cx="144" cy="78" r="22" fill="#A78BFA"/>
-          <circle cx="192" cy="78" r="22" fill="#A78BFA"/>
-          <!-- Tall Pill White/Cream -->
-          <rect x="234" y="6" width="52" height="96" rx="26" fill="#F8FAFC"/>
-          <!-- Quarter-Arc Orange -->
-          <path d="M306 102V6H376C404 6 420 26 420 54C420 82 404 102 376 102H306ZM346 38V70H370C378 70 383 64 383 54C383 44 378 38 370 38H346Z" fill="#F97316"/>
-          <!-- Bold Circle Violet -->
-          <circle cx="486" cy="54" r="50" fill="#7C3AED"/>
-          <circle cx="486" cy="54" r="18" fill="#050507"/>
-          <!-- Rounded Arch Cobalt Blue -->
-          <path d="M554 102V48C554 22 574 6 604 6C634 6 654 22 654 48V102H614V52C614 42 609 37 604 37C599 37 594 42 594 52V102H554Z" fill="#3B82F6"/>
-          <!-- Diagonal Lightning / N Hot Orange -->
-          <path d="M674 102V6H714L752 60V6H790V102H750L712 48V102H674Z" fill="#FB923C"/>
-          <!-- Geometric Half-Circles Cream -->
-          <path d="M810 6H910V54C910 81 888 102 860 102C832 102 810 81 810 54V6Z" fill="#F8FAFC"/>
-          <circle cx="860" cy="40" r="16" fill="#050507"/>
-          <!-- Triangle / A Golden Amber -->
-          <path d="M976 6L1036 102H916L976 6Z" fill="#FACC15"/>
-          <circle cx="976" cy="70" r="14" fill="#050507"/>
-          <!-- Bold Donut Hot Pink -->
-          <circle cx="1104" cy="54" r="50" fill="#EC4899"/>
-          <circle cx="1104" cy="54" r="20" fill="#050507"/>
-        </g>
-      </svg>
-    </div>
-
-    <div class="container footer__bottom">
-      <p>© <span id="footerYear"></span> <span id="footerCopyrightName">QUỲNH STUDIO</span>. Bảo lưu mọi quyền.</p>
-      <p class="footer__credit">Portfolio Thiết Kế Print-on-Demand · Chuẩn File In 300 DPI</p>
+      <p class="site-footer__disclaimer" id="footerDisclaimer"></p>
     </div>
   </footer>
 
   <!-- ============================================================
-       PROJECT CASE STUDY & IMAGE LIGHTBOX MODAL
+       INTERACTIVE MODAL (BEFORE/AFTER WORK DETAIL, FULL CASE STUDY, CV)
        ============================================================ -->
-  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal" id="appModal" role="dialog" aria-modal="true" aria-labelledby="modalHeading" hidden>
     <div class="modal__backdrop" data-close-modal></div>
     <div class="modal__dialog">
-      <button type="button" class="modal__close" data-close-modal aria-label="Close modal">✕</button>
-      <div class="modal__content" id="modalContent"></div>
+      <button type="button" class="modal__close" data-close-modal aria-label="Close">✕</button>
+      <div class="modal__body" id="modalBody"></div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
+  <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/portfolio-data.js"></script>
