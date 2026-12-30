@@ -1,9 +1,9 @@
 /**
  * ============================================================================
- * VISUAL-FIRST POD DESIGNER PORTFOLIO — DATA (VI / EN)
+ * VISUAL-FIRST POD DESIGNER PORTFOLIO — REAL WRAPPINESS & PAWSIONATE WORKS
  * ============================================================================
- * Tối giản chữ, tập trung tối đa vào hình ảnh thiết kế + ghi chú ngắn về task.
- * Chỉ cần sửa ảnh trong assets/images/ hoặc đổi thông tin tại file này!
+ * Tập trung hình ảnh thiết kế thật (Best-Sellers 2025 & 2026) + ghi chú ngắn.
+ * Hỗ trợ lọc song song theo CHỦ ĐỀ (Theme) & NĂM (Year) + chuyển ngôn ngữ VI/EN.
  * ============================================================================
  */
 
@@ -15,8 +15,8 @@ window.PORTFOLIO_DATA = {
     brandName: { vi: "QUỲNH STUDIO", en: "QUYNH STUDIO" },
     heroPrefix: { vi: "CHÀO, MÌNH LÀ", en: "HI, I'M" },
     tagline: {
-      vi: "PERSONALIZED POD DESIGNER · CLIPART · 3D INFLATED · 2-LAYER ORNAMENTS 🎨",
-      en: "PERSONALIZED POD DESIGNER · CLIPART · 3D INFLATED · 2-LAYER ORNAMENTS 🎨"
+      vi: "PERSONALIZED POD DESIGNER · WRAPPINESS & PAWSIONATE BEST-SELLERS 🎨",
+      en: "PERSONALIZED POD DESIGNER · WRAPPINESS & PAWSIONATE BEST-SELLERS 🎨"
     },
     availability: {
       vi: "Nhận job Full-time & Freelance POD",
@@ -40,39 +40,45 @@ window.PORTFOLIO_DATA = {
   ui: {
     nav: {
       works: { vi: "THIẾT KẾ", en: "WORKS" },
-      cases: { vi: "DỰ ÁN", en: "PROJECTS" },
+      cases: { vi: "BEST-SELLERS", en: "BEST-SELLERS" },
       process: { vi: "QUY TRÌNH", en: "PROCESS" },
       skills: { vi: "KỸ NĂNG", en: "SKILLS" },
       contact: { vi: "LIÊN HỆ", en: "CONTACT" }
     },
     heroCta: { vi: "LIÊN HỆ NGAY", en: "CONTACT ME" },
-    heroSubCta: { vi: "Xem ảnh thiết kế ↓", en: "View Designs ↓" },
+    heroSubCta: { vi: "Xem các mẫu Best-Seller ↓", en: "View Best-Sellers ↓" },
     metrics: [
-      { val: "4+", label: { vi: "Năm POD", en: "Yrs POD" } },
-      { val: "300+", label: { vi: "Mẫu lên kệ", en: "Designs" } },
-      { val: "40+", label: { vi: "Bộ Clipart", en: "Clipart Sets" } },
-      { val: "US/EU", label: { vi: "Gift Niche", en: "Gift Niche" } }
+      { val: "10K+", label: { vi: "Top SKU / tháng", en: "Top SKU / mo" } },
+      { val: "4.9★", label: { vi: "Đánh giá thực tế", en: "Store Rating" } },
+      { val: "100+", label: { vi: "Breeds & Traits", en: "Breeds & Traits" } },
+      { val: "US/EU", label: { vi: "Wrappiness · Pawsionate", en: "Wrappiness · Pawsionate" } }
     ],
     aboutHeading: { vi: "VỀ MÌNH", en: "ABOUT ME" },
     aboutLines: {
       vi: [
-        "Thiết kế POD cá nhân hóa chuẩn gu & chuẩn file in 300 DPI.",
-        "Chuyên Clipart tách lớp, 3D Inflated, Ornament 2 lớp & Mockup bán chạy."
+        "Thiết kế POD cá nhân hóa bán chạy thực tế trên Wrappiness & Pawsionate.",
+        "Chuyên Clipart tách lớp, 3D Inflated, 2-Layer Suncatcher & Mockup chuyển đổi cao."
       ],
       en: [
-        "Personalized POD craft built to convert & print cleanly at 300 DPI.",
-        "Clipart systems, 3D Inflated mugs, 2-layer ornaments & ad-ready mockups."
+        "Personalized POD best-sellers launched across Wrappiness & Pawsionate.",
+        "Modular Clipart systems, 3D Inflated effects, 2-Layer Suncatchers & ad-ready mockups."
       ]
     },
     worksHeading: { vi: "THIẾT KẾ", en: "WORKS" },
     worksHint: {
-      vi: "Bấm vào ảnh để kéo so sánh 2D File In ⇄ Mockup",
-      en: "Click any visual to drag 2D Artwork ⇄ Mockup"
+      vi: "Lọc theo Chủ đề hoặc Năm · Bấm vào ảnh để xem nhiều góc mockup & thông số",
+      en: "Filter by Theme or Year · Click any card to inspect gallery angles & specs"
     },
-    casesHeading: { vi: "DỰ ÁN NỔI BẬT", en: "PROJECTS" },
+    yearLabel: { vi: "NĂM", en: "YEAR" },
+    themeLabel: { vi: "CHỦ ĐỀ", en: "THEME" },
+    emptyWorks: {
+      vi: "Chưa có mẫu trong nhóm lọc này — thử chọn 'Tất cả' nhé.",
+      en: "No items match this filter — try selecting 'All'."
+    },
+    casesHeading: { vi: "TOP BEST-SELLERS", en: "TOP BEST-SELLERS" },
     casesHint: {
-      vi: "Cuộn để xếp chồng thẻ · Bấm ảnh để xem phóng to",
-      en: "Scroll to stack cards · Click images to inspect"
+      vi: "Cuộn để xếp chồng thẻ · Bấm ảnh để phóng to",
+      en: "Scroll to stack cards · Click any image to zoom"
     },
     processHeading: { vi: "QUY TRÌNH POD", en: "POD WORKFLOW" },
     skillsHeading: { vi: "KỸ NĂNG & CÔNG CỤ", en: "SKILLS & TOOLS" },
@@ -95,193 +101,264 @@ window.PORTFOLIO_DATA = {
       liveOk: { vi: "Đã gửi thành công!", en: "Sent successfully!" }
     },
     modal: {
-      before: { vi: "2D File In", en: "2D Artwork" },
-      after: { vi: "Mockup", en: "Mockup" },
-      drag: { vi: "⇄ Kéo qua lại để xem 2D File In vs Mockup", en: "⇄ Drag to compare 2D Print File vs Mockup" },
-      task: { vi: "Task", en: "Task" },
-      spec: { vi: "File Spec", en: "File Spec" },
-      custom: { vi: "Tùy biến", en: "Custom" }
+      sales: { vi: "Hiệu quả Store", en: "Store Traction" },
+      task: { vi: "Task thực hiện", en: "Design Task" },
+      spec: { vi: "Thông số in / SP", en: "Product & Print Spec" },
+      custom: { vi: "Tùy biến (Customall)", en: "Personalization" },
+      liveLink: { vi: "Xem sản phẩm trên Store ↗", en: "View Live on Store ↗" }
     },
     footerSocial: { vi: "MẠNG XÃ HỘI", en: "SOCIAL" },
     footerContact: { vi: "LIÊN HỆ", en: "CONTACT" },
     footerNda: {
-      vi: "Các mẫu trưng bày phục vụ mục đích Portfolio cá nhân · Chuẩn file in 300 DPI.",
-      en: "Selected commercial works displayed for personal portfolio presentation · 300 DPI Ready."
+      vi: "Sản phẩm thương mại thực hiện trong quá trình làm việc · Trưng bày phục vụ Portfolio cá nhân.",
+      en: "Commercial works created during professional roles · Displayed strictly for personal portfolio presentation."
     }
   },
 
-  // 1. DẢI NỀN TẢNG / DÒNG HÀNG POD
-  platforms: ["PRINTIFY", "PRINTFUL", "ETSY", "TEEINBLUE", "CUSTOMILY", "SHOPIFY POD"],
+  // 1. NỀN TẢNG & BRANDS
+  platforms: ["WRAPPINESS", "PAWSIONATE", "CUSTOMALL", "TEEINBLUE", "SHOPIFY POD", "US & EU GIFTS"],
 
-  // 2. DUAL-ROW GALLERY MARQUEE (HIỂN THỊ ẢNH NGAY TỪ ĐẦU)
+  // 2. DUAL-ROW VISUAL MARQUEE (100% ẢNH THẬT TỪ WRAPPINESS & PAWSIONATE)
   marqueeRow1: [
-    { id: "mug-3d", src: "assets/images/mug-3d-inflated.jpg", title: "3D Inflated Mug", note: "Faux-3D · 11oz" },
-    { id: "ornament-2layer", src: "assets/images/ornament-2layer.jpg", title: "2-Layer Ornament", note: "Laser Cut · Q4" },
-    { id: "clipart-pets", src: "assets/images/clipart-system.jpg", title: "Pet Clipart Library", note: "50+ Breeds" },
-    { id: "suncatcher-memorial", src: "assets/images/suncatcher-memorial.jpg", title: "Memorial Suncatcher", note: "Stained Glass" },
-    { id: "doormat-pet", src: "assets/images/doormat-pet.jpg", title: "Pet Coir Doormat", note: "High-Contrast" }
+    { id: "best-dad-tumbler", src: "assets/images/real/paw-tumbler-main.jpg", title: "Best Dad Ever Tumbler", note: "2026 · 10K+/mo" },
+    { id: "family-tree-3d", src: "assets/images/real/tree3d-main.png", title: "3D Inflated Family Ornament", note: "2025 · 9K+/mo" },
+    { id: "licked-love-mug", src: "assets/images/real/paw-mug-main.png", title: "We Licked & Love You Mug", note: "2026 · 7K+/mo" },
+    { id: "love-forever-suncatcher", src: "assets/images/real/suncatcher-main.png", title: "2-Layer Couple Suncatcher", note: "2025 · 5K+/mo" },
+    { id: "metal-wallet", src: "assets/images/real/wallet-main.png", title: "Art Deco Metal Wallet", note: "2026 · Best-Seller" },
+    { id: "besties-glass", src: "assets/images/real/besties-main.jpg", title: "Besties Glass Ornament", note: "2025 · 4K+/mo" }
   ],
   marqueeRow2: [
-    { id: "apparel-pet-aop", src: "assets/images/p1-main.jpg", title: "Streetwear DTG Tee", note: "300 DPI · DTG" },
-    { id: "mug-3d", src: "assets/images/p2-main.jpg", title: "40oz Tumbler Wrap", note: "Sublimation 360°" },
-    { id: "ornament-2layer", src: "assets/images/p3-main.jpg", title: "Wall Art Trio", note: "Giclée Print" },
-    { id: "apparel-pet-aop", src: "assets/images/p1-sub2.jpg", title: "Oversized Hoodie", note: "Back Graphic" },
-    { id: "doormat-pet", src: "assets/images/p3-sub1.jpg", title: "Die-Cut Stickers", note: "Holographic Vinyl" }
+    { id: "best-dad-tumbler", src: "assets/images/real/paw-tumbler-life.png", title: "40oz Insulated Tumbler", note: "UV Print · 1–6 Dogs" },
+    { id: "family-tree-3d", src: "assets/images/real/tree3d-friends.png", title: "Friends 3D Ornament", note: "Faux-3D · Up to 15" },
+    { id: "metal-wallet", src: "assets/images/real/wallet-life.png", title: "Vintage Wallet Lifestyle", note: "4 Artworks · Name" },
+    { id: "love-forever-suncatcher", src: "assets/images/real/suncatcher-detail.png", title: "Wood + Acrylic 2-Layer", note: "6mm Laser Cut" },
+    { id: "licked-love-mug", src: "assets/images/real/paw-mug-life.png", title: "Dog Dad Ceramic Mug", note: "100+ Breeds" },
+    { id: "besties-glass", src: "assets/images/real/besties-alt.jpg", title: "Faceted Glass 8mm", note: "52 Hairstyles" }
   ],
 
-  // 3. FILTERABLE VISUAL GALLERY (ẢNH LỚN + CHỈ GHI CHÚ NGẮN VỀ TASK)
-  filters: [
-    { id: "all", vi: "Tất cả", en: "All" },
-    { id: "clipart", vi: "Clipart", en: "Clipart" },
-    { id: "drinkware", vi: "3D Mug & Ly", en: "3D Drinkware" },
-    { id: "ornaments", vi: "Ornament & Decor", en: "Ornaments" },
-    { id: "apparel", vi: "Apparel & AOP", en: "Apparel" },
-    { id: "memorial", vi: "Memorial", en: "Memorial" }
+  // 3. BỘ LỌC KÉP: CHỦ ĐỀ (THEME) & NĂM (YEAR)
+  yearFilters: [
+    { id: "all", vi: "Tất cả năm", en: "All Years" },
+    { id: "2026", vi: "2026", en: "2026" },
+    { id: "2025", vi: "2025", en: "2025" }
   ],
 
+  themeFilters: [
+    { id: "all", vi: "Tất cả chủ đề", en: "All Themes" },
+    { id: "pet", vi: "Thú cưng (Pet)", en: "Pet Lovers" },
+    { id: "family", vi: "Gia đình & Q4", en: "Family & Q4" },
+    { id: "couple", vi: "Cặp đôi (Couple)", en: "Couple" },
+    { id: "besties", vi: "Bạn thân (Besties)", en: "Besties" },
+    { id: "vintage", vi: "Phụ kiện & Vintage", en: "Accessories & Art" }
+  ],
+
+  // 4. DANH SÁCH 6 MẪU DESIGN THẬT (BEST-SELLERS 2025 & 2026)
   works: [
     {
-      id: "mug-3d",
-      category: "drinkware",
-      title: { vi: "Ly Sứ 3D Inflated — Besties", en: "3D Inflated Mug — Besties" },
-      mockup: "assets/images/mug-3d-inflated.jpg",
-      artwork: "assets/images/p2-sub2.jpg",
-      notes: ["Faux-3D Shading", "Mug 11oz/15oz", "300 DPI Wrap"],
-      taskNote: {
-        vi: "Xử lý khối phồng 3D + highlight bóng trên file in 2D phẳng & dựng mockup ads.",
-        en: "Faux-3D puffy shading & specular highlights on flat 2D wrap + ad mockup."
+      id: "best-dad-tumbler",
+      year: "2026",
+      theme: "pet",
+      store: "Pawsionate",
+      badge: "10K+ / mo · 4.94★",
+      title: { vi: "Best Dad Ever — Tumbler 20oz & 40oz", en: "Best Dad Ever — Personalized Tumbler" },
+      liveUrl: "https://pawsionate.com/products/best-dad-ever-personalized-custom-tumbler?s=rec&w=p&variant=51079696122178",
+      gallery: [
+        "assets/images/real/paw-tumbler-main.jpg",
+        "assets/images/real/paw-tumbler-alt.png",
+        "assets/images/real/paw-tumbler-life.png"
+      ],
+      notes: ["10K+ sold/mo", "3D Character Builder", "1–6 Dogs"],
+      salesNote: {
+        vi: "10K+ lượt mua/tháng · 4.94★ (5.570+ reviews) trên Pawsionate",
+        en: "10K+ bought/month · 4.94★ (5,570+ reviews) on Pawsionate"
       },
-      spec: "2475×1155px · 300 DPI · RGB Sublimation",
-      custom: "2–5 Besties · Hair · Skin · Names"
+      taskNote: {
+        vi: "Thiết kế bố cục typography distressed, hệ nhân vật 3D (Aged/Young Man + 1–6 chó) & mockup 20oz/40oz nền đen/trắng.",
+        en: "Distressed typography layout, 3D man + 1–6 dogs character builder & 20oz/40oz black/white mockups."
+      },
+      spec: "20oz & 40oz Stainless Tumbler · Fade-Resistant UV Print",
+      custom: "38 Hairs · 19 Beards · Glasses · Outfits · 1–6 Dog Breeds"
     },
     {
-      id: "clipart-pets",
-      category: "clipart",
-      title: { vi: "Hệ Thống Clipart Chó Mèo", en: "Modular Pet Clipart System" },
-      mockup: "assets/images/clipart-system.jpg",
-      artwork: "assets/images/p2-main.jpg",
-      notes: ["50+ Breeds", "Teeinblue Layers", "Multi-SKU"],
-      taskNote: {
-        vi: "Vẽ & tách lớp điểm neo (Hair / Outfit / Breed) khớp từng pixel trên app customize.",
-        en: "Anchor-locked Hair / Outfit / Breed transparent PNG layers for live preview."
+      id: "licked-love-mug",
+      year: "2026",
+      theme: "pet",
+      store: "Pawsionate",
+      badge: "7K+ / mo · 4.93★",
+      title: { vi: "We Licked And Love You — Coffee Mug", en: "We Licked And Love You — Coffee Mug" },
+      liveUrl: "https://pawsionate.com/products/we-licked-and-love-you-personalized-custom-coffee-mug?variant=51080676114754",
+      gallery: [
+        "assets/images/real/paw-mug-main.png",
+        "assets/images/real/paw-mug-alt.jpg",
+        "assets/images/real/paw-mug-life.png"
+      ],
+      notes: ["7K+ sold/mo", "~100 Dog Breeds", "11oz / 15oz"],
+      salesNote: {
+        vi: "7K+ lượt mua/tháng · 4.93★ (5.059+ reviews) trên Pawsionate",
+        en: "7K+ bought/month · 4.93★ (5,059+ reviews) on Pawsionate"
       },
-      spec: "2000×2000px · 300 DPI Transparent PNG",
-      custom: "1–4 Pets · 24 Hairstyles · Outfits"
+      taskNote: {
+        vi: "Bố cục chữ viết tay tương phản, tách lớp ~100 giống chó (1–4 bé) đồng bộ tỉ lệ cho phiên bản Father's Day / Cat.",
+        en: "Handwritten quote layout, ~100 sleeping dog breeds (1–4 pets) scaled cleanly across Father's Day & Cat versions."
+      },
+      spec: "11oz & 15oz Ceramic Mug · 300 DPI Dye Sublimation",
+      custom: "1–4 Dogs · ~100 Illustrated Breeds · Custom Names"
     },
     {
-      id: "ornament-2layer",
-      category: "ornaments",
-      title: { vi: "Ornament 2 Lớp Gỗ & Acrylic", en: "2-Layer Wood/Acrylic Ornament" },
-      mockup: "assets/images/ornament-2layer.jpg",
-      artwork: "assets/images/p3-main.jpg",
-      notes: ["Laser Cut 2-Layer", "Cutline 0.25pt", "Q4 Gift"],
-      taskNote: {
-        vi: "Tách tiền cảnh/hậu cảnh 2 lớp, căn lỗ treo cân bằng & xuất vector cutline chuẩn xưởng.",
-        en: "2-layer foreground/backdrop separation, hole balance & vector laser cutlines."
+      id: "metal-wallet",
+      year: "2026",
+      theme: "vintage",
+      store: "Wrappiness",
+      badge: "Best-Seller",
+      title: { vi: "Always Be My Girl — Vintage Metal Wallet", en: "Always Be My Girl — Metal Wallet" },
+      liveUrl: "https://wrappiness.co/collections/best-sellers/products/always-be-my-girl-personalized-metal-wallet?variant=68203028185376",
+      gallery: [
+        "assets/images/real/wallet-main.png",
+        "assets/images/real/wallet-alt.png",
+        "assets/images/real/wallet-life.png"
+      ],
+      notes: ["4 Vintage Artworks", "Art Deco Gold Type", "Metal Print"],
+      salesNote: {
+        vi: "Thuộc bộ sưu tập Best-Sellers trên Wrappiness Gifts",
+        en: "Featured in Wrappiness Gifts Best-Sellers collection"
       },
-      spec: "CMYK 300 DPI · 3mm Bleed · Spot Magenta Cut",
-      custom: "Family & Pets · Year · Name"
+      taskNote: {
+        vi: "Thiết kế 4 phiên bản artwork (Art Deco Moon, Celestial, Black Cat, Wildcats) kèm chữ tên ánh kim & mockup vanity lifestyle.",
+        en: "4 vintage artwork editions (Art Deco Moon, Celestial, Black Cat, Wildcats) with gold serif name & vanity mockups."
+      },
+      spec: "3.94\" × 2.36\" Stainless Steel Case · Full-Bleed Front Print",
+      custom: "4 Artwork Editions · Custom Name (0–12 chars)"
     },
     {
-      id: "apparel-pet-aop",
-      category: "apparel",
-      title: { vi: "Apparel DTG & Streetwear", en: "DTG Apparel & Hoodie Drop" },
-      mockup: "assets/images/p1-main.jpg",
-      artwork: "assets/images/p1-sub1.jpg",
-      notes: ["DTG / Puff Print", "Dark & Cream Blank", "300 DPI"],
-      taskNote: {
-        vi: "Thiết kế graphic mặt trước/sau, xử lý distressed vintage & tách màu chuẩn in DTG.",
-        en: "Front/back apparel graphics, vintage distressed halftone & DTG print prep."
+      id: "family-tree-3d",
+      year: "2025",
+      theme: "family",
+      store: "Wrappiness",
+      badge: "9K+ / mo · Q4 Hit",
+      title: { vi: "Family Christmas Trees — 3D Inflated Ornament", en: "Family Trees — 3D Inflated Ornament" },
+      liveUrl: "https://wrappiness.co/products/family-christmas-tree-names-personalized-custom-3d-inflated-effect-ceramic-ornament?variant=50671081324832",
+      gallery: [
+        "assets/images/real/tree3d-main.png",
+        "assets/images/real/tree3d-friends.png",
+        "assets/images/real/tree3d-siblings.png"
+      ],
+      notes: ["9K+ sold/mo", "3D Inflated 2D", "2–15 People"],
+      salesNote: {
+        vi: "9K+ lượt mua/tháng · Top Q4 Ceramic Ornament trên Wrappiness",
+        en: "9K+ bought/month · Top Q4 Ceramic Ornament on Wrappiness"
       },
-      spec: "4500×5400px · 300 DPI Transparent PNG",
-      custom: "Custom Pet / Text · Multi-Colorway"
+      taskNote: {
+        vi: "Xử lý bộ 10 cây thông hiệu ứng phồng 3D trên nền in 2D phẳng, chia lưới động 2–15 tên (Family / Siblings / Friends).",
+        en: "10 puffy 3D-inflated tree styles on flat 2D ceramic print, dynamic 2–15 person grid (Family / Siblings / Friends)."
+      },
+      spec: "3\" Ceramic Ornament · 2D Dye-Sublimation 3D Inflated Effect",
+      custom: "2–15 People · 10 Tree Styles · Family Name & Year"
     },
     {
-      id: "suncatcher-memorial",
-      category: "memorial",
-      title: { vi: "Suncatcher Kính Màu Tưởng Niệm", en: "Memorial Stained-Glass Suncatcher" },
-      mockup: "assets/images/suncatcher-memorial.jpg",
-      artwork: "assets/images/p2-sub1.jpg",
-      notes: ["Stained Glass", "White Underbase", "Sympathy"],
-      taskNote: {
-        vi: "Minh họa màu nước xuyên sáng, tách lớp lót trắng (white ink) & dựng mockup cửa sổ.",
-        en: "Translucent stained-glass illustration, white underbase map & sunlit window mockup."
+      id: "love-forever-suncatcher",
+      year: "2025",
+      theme: "couple",
+      store: "Wrappiness",
+      badge: "5K+ / mo · 1.8K Rev",
+      title: { vi: "Love You Forever — 2-Layer Suncatcher", en: "Love You Forever — 2-Layer Suncatcher" },
+      liveUrl: "https://wrappiness.co/products/love-you-forever-personalized-custom-suncatcher?variant=50665953296672",
+      gallery: [
+        "assets/images/real/suncatcher-main.png",
+        "assets/images/real/suncatcher-detail.png"
+      ],
+      notes: ["5K+ sold/mo", "Wood + Acrylic 6mm", "Couple Builder"],
+      salesNote: {
+        vi: "5K+ lượt mua/tháng · 1.869+ reviews trên Wrappiness",
+        en: "5K+ bought/month · 1,869+ reviews on Wrappiness"
       },
-      spec: "300 DPI Translucent Map · 6\"/8\" Die-Cut",
-      custom: "Pet Breed · Wings · Name & Years"
+      taskNote: {
+        vi: "Tách khuôn 2 lớp (Gỗ cắt laser + Acrylic kính màu 6mm), hệ nhân vật cặp đôi 3D & infographic chi tiết sản phẩm.",
+        en: "2-layer laser wood + stained-glass acrylic (6mm), modular couple builder & product detail diagram."
+      },
+      spec: "6\" & 8\" · Layer 1 Wood (3mm) + Layer 2 Acrylic (3mm)",
+      custom: "5 Scenic BGs · 38 Man / 43 Woman Hairs · Outfits · Year"
     },
     {
-      id: "doormat-pet",
-      category: "ornaments",
-      title: { vi: "Thảm Xơ Dừa & Sticker Thú Cưng", en: "Pet Coir Doormat & Stickers" },
-      mockup: "assets/images/doormat-pet.jpg",
-      artwork: "assets/images/p3-sub1.jpg",
-      notes: ["Coir High-Contrast", "Min Stroke 4pt", "Die-Cut"],
-      taskNote: {
-        vi: "Tối ưu độ dày nét & tương phản mạnh cho bề mặt xơ dừa thô, kèm bản sticker đồng bộ.",
-        en: "High-contrast bold line weights for coarse coir fibers + matching die-cut sticker SKU."
+      id: "besties-glass",
+      year: "2025",
+      theme: "besties",
+      store: "Wrappiness",
+      badge: "4K+ / mo · Glass",
+      title: { vi: "Punch Bitch Besties — Glass Ornament", en: "Punch Bitch Besties — Glass Ornament" },
+      liveUrl: "https://wrappiness.co/products/punch-bitch-besties-personalized-custom-glass-ornament-1?s=rec&w=p",
+      gallery: [
+        "assets/images/real/besties-main.jpg",
+        "assets/images/real/besties-alt.jpg",
+        "assets/images/real/besties-detail.jpg"
+      ],
+      notes: ["4K+ sold/mo", "52 Hairstyles", "8mm Clear Glass"],
+      salesNote: {
+        vi: "4K+ lượt mua/tháng · 397+ reviews trên Wrappiness",
+        en: "4K+ bought/month · 397+ reviews on Wrappiness"
       },
-      spec: "200–300 DPI High-Contrast · 18×30\" / 24×36\"",
-      custom: "1–5 Peeking Pets · Welcome Text"
+      taskNote: {
+        vi: "Hệ Clipart Besties (52 kiểu tóc × 9 màu, 13 váy, 10 đồ uống), chữ cong viền tròn tối ưu tương phản trên kính vát 8mm.",
+        en: "Besties clipart system (52 hairstyles × 9 colors, 13 dresses, 10 drinks) & high-contrast typography on 8mm glass."
+      },
+      spec: "3.07\" Faceted Clear Glass (8mm) · High-Res UV Print",
+      custom: "2–3 Women · 52 Hairs · 13 Dresses · 10 Drinks · Names"
     }
   ],
 
-  // 4. STICKY STACKING PROJECT CARDS (01 - 03 — ẢNH BENTO TO + CHỈ 3 GHI CHÚ NGẮN)
+  // 5. STICKY STACKING PROJECT CARDS (01 - 03 — NHÓM CÁC MẪU BEST-SELLER ĐỈNH NHẤT)
   projects: [
     {
       num: "01",
-      title: "CLIPART SYSTEM · PAWSIONATE",
-      subtitle: { vi: "Tách lớp Teeinblue / Customily · Đa dòng sản phẩm", en: "Teeinblue / Customily Layers · Multi-SKU" },
-      tags: ["50+ Pet Breeds", "Anchor Grid 2000px", "-60% Launch Time"],
-      hasCustomizer: true,
+      title: "PAWSIONATE · 2026 PET HITS",
+      subtitle: { vi: "Tumbler & Coffee Mug · Hệ nhân vật & 100+ giống chó", en: "Tumbler & Coffee Mug · Character Builder & 100+ Breeds" },
+      tags: ["10K+ & 7K+/mo", "4.94★ Avg", "2026"],
       images: {
-        main: "assets/images/clipart-system.jpg",
-        sub1: "assets/images/doormat-pet.jpg"
+        main: "assets/images/real/paw-tumbler-main.jpg",
+        sub1: "assets/images/real/paw-mug-main.png",
+        sub2: "assets/images/real/paw-tumbler-life.png"
       }
     },
     {
       num: "02",
-      title: "3D INFLATED MUGS · WRAPPINESS",
-      subtitle: { vi: "Hiệu ứng phồng 3D trên in 2D · Ly & Tumbler", en: "Faux-3D Puffy Shading · Mugs & Tumblers" },
-      tags: ["Photoshop + Blender", "AI Prompt Style", "High-CTR Ads"],
-      hasCustomizer: false,
+      title: "WRAPPINESS · 2025 Q4 & COUPLE HITS",
+      subtitle: { vi: "3D Inflated Ceramic Ornament & 2-Layer Wood/Acrylic Suncatcher", en: "3D Inflated Ornament & 2-Layer Wood/Acrylic Suncatcher" },
+      tags: ["9K+ & 5K+/mo", "3D Inflated + 2-Layer", "2025"],
       images: {
-        main: "assets/images/mug-3d-inflated.jpg",
-        sub1: "assets/images/p2-main.jpg",
-        sub2: "assets/images/p2-sub2.jpg"
+        main: "assets/images/real/tree3d-main.png",
+        sub1: "assets/images/real/suncatcher-main.png",
+        sub2: "assets/images/real/suncatcher-detail.png"
       }
     },
     {
       num: "03",
-      title: "2-LAYER ORNAMENTS & Q4 GIFTS",
-      subtitle: { vi: "Cắt Laser Gỗ/Acrylic 2 lớp · Suncatcher & Decor", en: "Laser-Cut Wood/Acrylic · Suncatchers & Decor" },
-      tags: ["35+ Q4 SKUs", "Cutline 0.25pt", "0 Factory Rejects"],
-      hasCustomizer: false,
+      title: "WRAPPINESS · BESTIES & VINTAGE GIFTS",
+      subtitle: { vi: "Art Deco Metal Wallet & Faceted Glass Ornament (52 Hairstyles)", en: "Art Deco Metal Wallet & Faceted Glass Ornament (52 Hairstyles)" },
+      tags: ["4K+/mo", "Art Deco + Clipart", "2025–2026"],
       images: {
-        main: "assets/images/ornament-2layer.jpg",
-        sub1: "assets/images/suncatcher-memorial.jpg",
-        sub2: "assets/images/p3-main.jpg"
+        main: "assets/images/real/wallet-main.png",
+        sub1: "assets/images/real/besties-main.jpg",
+        sub2: "assets/images/real/wallet-life.png"
       }
     }
   ],
 
-  // 5. 5-STEP POD WORKFLOW (SIÊU GỌN — MỖI BƯỚC 1 DÒNG NGẮN)
+  // 6. 5-STEP POD WORKFLOW (GỌN 1 DÒNG MỖI BƯỚC)
   workflow: [
-    { num: "01", title: { vi: "Trend & Insight", en: "Trend & Insight" }, note: { vi: "Bắt trend US/EU & câu chữ bán chạy", en: "US/EU gifting trends & winning quotes" } },
+    { num: "01", title: { vi: "Trend & Niche", en: "Trend & Niche" }, note: { vi: "Bắt trend US/EU & câu chữ bán chạy", en: "US/EU gifting trends & winning quotes" } },
     { num: "02", title: { vi: "AI Concept", en: "AI Concept" }, note: { vi: "ChatGPT / Gemini + Prompt Style Custom", en: "ChatGPT / Gemini + Custom Style Prompts" } },
     { num: "03", title: { vi: "Art & Layering", en: "Art & Layering" }, note: { vi: "Hoàn thiện Ps/Ai/Blender & tách lớp Clipart", en: "Ps/Ai/Blender polish & Clipart layers" } },
     { num: "04", title: { vi: "Prepress 300 DPI", en: "Prepress 300 DPI" }, note: { vi: "Bleed, Laser Cutline & scale đa SKU", en: "Bleed, laser cutlines & multi-SKU pack" } },
     { num: "05", title: { vi: "Mockup Ads", en: "Mockup Ads" }, note: { vi: "Ánh sáng, chất liệu chân thực tăng CTR", en: "Sunlit textures staged for high CTR" } }
   ],
 
-  // 6. SKILLS & TOOLS (GỌN, TRỰC QUAN — 2D / 3D / AI WORKFLOW)
+  // 7. SKILLS & TOOLS (2D / 3D / AI WORKFLOW)
   skills: [
     {
       badge: "2D DESIGN",
       accent: "#31A8FF",
       tools: [
-        { code: "Ps", name: "Adobe Photoshop", color: "#31A8FF", bg: "rgba(49,168,255,0.14)", tags: ["3D Inflated", "Clipart", "Mockup", "DTG"] },
-        { code: "Ai", name: "Adobe Illustrator", color: "#FF9A00", bg: "rgba(255,154,0,0.14)", tags: ["Vector", "Laser Cutline", "Typography"] }
+        { code: "Ps", name: "Adobe Photoshop", color: "#31A8FF", bg: "rgba(49,168,255,0.14)", tags: ["3D Inflated", "Clipart", "Mockup", "Sublimation"] },
+        { code: "Ai", name: "Adobe Illustrator", color: "#FF9A00", bg: "rgba(255,154,0,0.14)", tags: ["Vector", "2-Layer Cutline", "Typography"] }
       ]
     },
     {
@@ -300,7 +377,7 @@ window.PORTFOLIO_DATA = {
         { vi: "Ứng dụng AI vào Thiết kế POD", en: "AI-Assisted POD Design" },
         { vi: "Tạo Prompt Skill tái sử dụng", en: "Reusable Prompt Skills" },
         { vi: "Prompt Style Custom đồng bộ", en: "Custom Style Prompts" },
-        { vi: "Teeinblue / Customily Specs", en: "Teeinblue / Customily Specs" }
+        { vi: "Customall / Teeinblue Specs", en: "Customall / Teeinblue Specs" }
       ]
     }
   ]

@@ -1,5 +1,5 @@
 /* ============================================================================
-   VISUAL-FIRST POD PORTFOLIO — KINETIC SCROLL, BEFORE/AFTER & MINI CUSTOMIZER
+   VISUAL-FIRST POD PORTFOLIO — REAL PRODUCTS, YEAR + THEME FILTERS & GALLERY
    ============================================================================ */
 
 (() => {
@@ -7,9 +7,8 @@
   if (!DATA) return;
 
   let currentLang = localStorage.getItem("pod_portfolio_lang") || DATA.defaultLang || "vi";
-  let activeFilter = "all";
-
-  const custState = { hair: "bob", outfit: "coral", pet: "corgi" };
+  let activeTheme = "all";
+  let activeYear = "all";
 
   const t = (val) => {
     if (val && typeof val === "object" && ("vi" in val || "en" in val)) {
@@ -59,9 +58,11 @@
     renderMarquee("marqueeTrack1", DATA.marqueeRow1);
     renderMarquee("marqueeTrack2", DATA.marqueeRow2);
 
-    // Works Gallery
+    // Works Gallery (Year + Theme Dual Filter)
     document.getElementById("worksHeading").textContent = t(DATA.ui.worksHeading);
     document.getElementById("worksHint").textContent = t(DATA.ui.worksHint);
+    document.getElementById("themeFilterLabel").textContent = t(DATA.ui.themeLabel);
+    document.getElementById("yearFilterLabel").textContent = t(DATA.ui.yearLabel);
     renderFilters();
     renderWorks();
 
@@ -87,7 +88,7 @@
       )
       .join("");
 
-    // Sticky Stacking Projects
+    // Sticky Stacking Projects (Top Best-Sellers)
     document.getElementById("casesHeading").textContent = t(DATA.ui.casesHeading);
     document.getElementById("casesHint").textContent = t(DATA.ui.casesHint);
     renderProjects();
@@ -133,7 +134,7 @@
       .map(
         (m, idx) => `
         <div class="marquee-card" data-open-work="${m.id}" role="button" tabindex="0">
-          <img src="${m.src}" alt="${m.title}" loading="${idx < 5 ? "eager" : "lazy"}" decoding="async" />
+          <img src="${m.src}" alt="${m.title}" loading="${idx < 6 ? "eager" : "lazy"}" decoding="async" />
           <span class="marquee-card__pill">${m.title} · ${m.note}</span>
         </div>
       `
@@ -142,11 +143,21 @@
   }
 
   function renderFilters() {
-    document.getElementById("filterBar").innerHTML = DATA.filters
+    document.getElementById("themeFilterBar").innerHTML = DATA.themeFilters
       .map(
         (f) => `
-        <button type="button" class="filter-tab ${f.id === activeFilter ? "is-active" : ""}" data-filter="${f.id}">
+        <button type="button" class="filter-tab ${f.id === activeTheme ? "is-active" : ""}" data-theme="${f.id}">
           ${t(f)}
+        </button>
+      `
+      )
+      .join("");
+
+    document.getElementById("yearFilterBar").innerHTML = DATA.yearFilters
+      .map(
+        (y) => `
+        <button type="button" class="filter-tab filter-tab--year ${y.id === activeYear ? "is-active" : ""}" data-year="${y.id}">
+          ${t(y)}
         </button>
       `
       )
@@ -154,14 +165,28 @@
   }
 
   function renderWorks() {
-    const list = activeFilter === "all" ? DATA.works : DATA.works.filter((w) => w.category === activeFilter);
-    document.getElementById("worksGrid").innerHTML = list
+    const list = DATA.works.filter((w) => {
+      const okTheme = activeTheme === "all" || w.theme === activeTheme;
+      const okYear = activeYear === "all" || w.year === activeYear;
+      return okTheme && okYear;
+    });
+
+    const grid = document.getElementById("worksGrid");
+    if (!list.length) {
+      grid.innerHTML = `<div class="works-empty">${t(DATA.ui.emptyWorks)}</div>`;
+      return;
+    }
+
+    grid.innerHTML = list
       .map(
         (w) => `
         <article class="work-card" data-open-work="${w.id}" role="button" tabindex="0">
           <div class="work-card__media">
-            <img src="${w.mockup}" alt="${t(w.title)}" loading="lazy" decoding="async" />
-            <span class="work-card__compare">2D ⇄ MOCKUP</span>
+            <img src="${w.gallery[0]}" alt="${t(w.title)}" loading="lazy" decoding="async" />
+            <div class="work-card__badges">
+              <span class="work-badge">${w.year} · ${w.store}</span>
+              <span class="work-badge work-badge--hot">${w.badge}</span>
+            </div>
           </div>
           <div class="work-card__footer">
             <h3 class="work-card__title">${t(w.title)}</h3>
@@ -173,38 +198,6 @@
       `
       )
       .join("");
-  }
-
-  /* Compact Live Clipart SVG (inside Project 01 card) */
-  function buildClipartSvg() {
-    const hairC = { bob: "#3B261D", wavy: "#D99B43", bun: "#1E1B22" }[custState.hair];
-    const outC = { coral: "#E85D4A", cream: "#EADCC8", holiday: "#1F6F54" }[custState.outfit];
-    const hairBack =
-      custState.hair === "bob"
-        ? `<path d="M40 58C40 34 86 34 86 58L90 88C90 94 78 96 63 96C48 96 36 94 36 88Z" fill="${hairC}"/>`
-        : custState.hair === "wavy"
-        ? `<path d="M36 58C36 32 90 32 90 58C94 80 96 102 86 112H40C30 102 32 80 36 58Z" fill="${hairC}"/>`
-        : `<circle cx="63" cy="30" r="12" fill="${hairC}"/><path d="M42 58C42 36 84 36 84 58Z" fill="${hairC}"/>`;
-    const pet =
-      custState.pet === "corgi"
-        ? `<g transform="translate(88, 76)"><ellipse cx="26" cy="44" rx="18" ry="15" fill="#E69A4A"/><ellipse cx="26" cy="48" rx="11" ry="10" fill="#FFF8EE"/><polygon points="10,16 17,2 22,18" fill="#E69A4A"/><polygon points="42,16 35,2 30,18" fill="#E69A4A"/><circle cx="26" cy="24" r="15" fill="#E69A4A"/><ellipse cx="26" cy="29" rx="9" ry="8" fill="#FFF8EE"/><circle cx="20" cy="23" r="2.2" fill="#18181B"/><circle cx="32" cy="23" r="2.2" fill="#18181B"/><ellipse cx="26" cy="28" rx="2.8" ry="2" fill="#18181B"/></g>`
-        : custState.pet === "golden"
-        ? `<g transform="translate(88, 76)"><ellipse cx="26" cy="44" rx="18" ry="15" fill="#E8C27A"/><ellipse cx="10" cy="28" rx="5.5" ry="11" fill="#CFA153"/><ellipse cx="42" cy="28" rx="5.5" ry="11" fill="#CFA153"/><circle cx="26" cy="24" r="15" fill="#E8C27A"/><circle cx="20" cy="23" r="2.2" fill="#18181B"/><circle cx="32" cy="23" r="2.2" fill="#18181B"/><ellipse cx="26" cy="28" rx="3" ry="2" fill="#18181B"/></g>`
-        : `<g transform="translate(90, 80)"><ellipse cx="24" cy="42" rx="16" ry="14" fill="#27272A"/><ellipse cx="24" cy="45" rx="8" ry="9" fill="#FFF"/><polygon points="10,18 14,3 22,15" fill="#27272A"/><polygon points="38,18 34,3 26,15" fill="#27272A"/><circle cx="24" cy="24" r="14" fill="#27272A"/><circle cx="18" cy="23" r="2" fill="#FACC15"/><circle cx="30" cy="23" r="2" fill="#FACC15"/><polygon points="22,27 26,27 24,30" fill="#F472B6"/></g>`;
-
-    return `
-      <svg viewBox="0 0 156 146" width="108" height="100" fill="none">
-        ${hairBack}
-        <path d="M34 134C34 104 46 92 63 92C80 92 92 104 92 134Z" fill="${outC}"/>
-        <rect x="57" y="82" width="12" height="12" rx="5" fill="#F5CBA7"/>
-        <circle cx="63" cy="64" r="19" fill="#FAD7B8"/>
-        <circle cx="56" cy="64" r="2.2" fill="#18181B"/>
-        <circle cx="70" cy="64" r="2.2" fill="#18181B"/>
-        <path d="M58 72Q63 76 68 72" stroke="#9A3412" stroke-width="1.8" stroke-linecap="round"/>
-        <path d="M44 54C50 40 76 40 82 54C74 47 52 47 44 54Z" fill="${hairC}"/>
-        ${pet}
-      </svg>
-    `;
   }
 
   function renderProjects() {
@@ -230,43 +223,12 @@
               <img src="${p.images.main}" alt="${p.title}" loading="lazy" decoding="async" />
             </button>
             <div class="project-card__side">
-              ${
-                p.hasCustomizer
-                  ? `
-                  <div class="mini-cust">
-                    <div class="mini-cust__stage" id="miniCustStage">${buildClipartSvg()}</div>
-                    <div class="mini-cust__controls">
-                      <span class="mini-cust__label">LIVE LAYER DEMO</span>
-                      <div class="mini-cust__row">
-                        <button type="button" class="cust-btn ${custState.hair === "bob" ? "is-active" : ""}" data-ck="hair" data-cv="bob">Bob</button>
-                        <button type="button" class="cust-btn ${custState.hair === "wavy" ? "is-active" : ""}" data-ck="hair" data-cv="wavy">Wavy</button>
-                        <button type="button" class="cust-btn ${custState.hair === "bun" ? "is-active" : ""}" data-ck="hair" data-cv="bun">Bun</button>
-                      </div>
-                      <div class="mini-cust__row">
-                        <button type="button" class="cust-btn ${custState.outfit === "coral" ? "is-active" : ""}" data-ck="outfit" data-cv="coral">Coral</button>
-                        <button type="button" class="cust-btn ${custState.outfit === "cream" ? "is-active" : ""}" data-ck="outfit" data-cv="cream">Cream</button>
-                        <button type="button" class="cust-btn ${custState.outfit === "holiday" ? "is-active" : ""}" data-ck="outfit" data-cv="holiday">Noel</button>
-                      </div>
-                      <div class="mini-cust__row">
-                        <button type="button" class="cust-btn ${custState.pet === "corgi" ? "is-active" : ""}" data-ck="pet" data-cv="corgi">Corgi</button>
-                        <button type="button" class="cust-btn ${custState.pet === "golden" ? "is-active" : ""}" data-ck="pet" data-cv="golden">Golden</button>
-                        <button type="button" class="cust-btn ${custState.pet === "cat" ? "is-active" : ""}" data-ck="pet" data-cv="cat">Cat</button>
-                      </div>
-                    </div>
-                  </div>
-                  <button type="button" class="project-card__img-btn project-card__sub-img" data-zoom-img="${p.images.sub1}" data-zoom-title="${p.title}">
-                    <img src="${p.images.sub1}" alt="${p.title} variant" loading="lazy" decoding="async" />
-                  </button>
-                `
-                  : `
-                  <button type="button" class="project-card__img-btn project-card__sub-img" data-zoom-img="${p.images.sub1}" data-zoom-title="${p.title}">
-                    <img src="${p.images.sub1}" alt="${p.title} detail 1" loading="lazy" decoding="async" />
-                  </button>
-                  <button type="button" class="project-card__img-btn project-card__sub-img" data-zoom-img="${p.images.sub2}" data-zoom-title="${p.title}">
-                    <img src="${p.images.sub2}" alt="${p.title} detail 2" loading="lazy" decoding="async" />
-                  </button>
-                `
-              }
+              <button type="button" class="project-card__img-btn project-card__sub-img" data-zoom-img="${p.images.sub1}" data-zoom-title="${p.title}">
+                <img src="${p.images.sub1}" alt="${p.title} mockup 2" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="project-card__img-btn project-card__sub-img" data-zoom-img="${p.images.sub2}" data-zoom-title="${p.title}">
+                <img src="${p.images.sub2}" alt="${p.title} mockup 3" loading="lazy" decoding="async" />
+              </button>
             </div>
           </div>
         </article>
@@ -379,7 +341,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     MODALS (BEFORE/AFTER SLIDER + QUICK IMAGE ZOOM)
+     MODALS (MULTI-ANGLE REAL GALLERY LIGHTBOX + CONCISE TASK NOTES)
      -------------------------------------------------------------------------- */
   const modal = document.getElementById("appModal");
   const modalBody = document.getElementById("modalBody");
@@ -401,31 +363,35 @@
     openModal(`
       <div class="modal-grid">
         <div>
-          <div class="ba-slider" id="baSlider" style="--pos: 46%">
-            <img class="ba-slider__img" src="${w.mockup}" alt="${t(w.title)} Mockup" />
-            <div class="ba-slider__before">
-              <img class="ba-slider__img" src="${w.artwork}" alt="${t(w.title)} 2D Artwork" />
-              <div class="ba-slider__prepress"></div>
-            </div>
-            <span class="ba-slider__label ba-slider__label--left">${t(DATA.ui.modal.before)}</span>
-            <span class="ba-slider__label ba-slider__label--right">${t(DATA.ui.modal.after)}</span>
-            <div class="ba-slider__divider"><div class="ba-slider__handle">⇄</div></div>
-            <input type="range" min="5" max="95" value="46" class="ba-slider__range" id="baRange" aria-label="Before after slider" />
+          <img class="modal-gallery__main" id="modalMainImg" src="${w.gallery[0]}" alt="${t(w.title)}" />
+          <div class="modal-gallery__thumbs">
+            ${w.gallery
+              .map(
+                (src, idx) => `
+              <button type="button" class="modal-thumb ${idx === 0 ? "is-active" : ""}" data-swap-img="${src}">
+                <img src="${src}" alt="Angle ${idx + 1}" />
+              </button>
+            `
+              )
+              .join("")}
           </div>
-          <p class="ba-hint">${t(DATA.ui.modal.drag)}</p>
         </div>
         <div class="modal-notes">
+          <div class="note-chips">
+            <span class="work-badge">${w.year} · ${w.store}</span>
+            <span class="work-badge work-badge--hot">${w.badge}</span>
+          </div>
           <h3 class="modal-notes__title" id="modalTitle">${t(w.title)}</h3>
-          <div class="note-chips">${w.notes.map((n) => `<span class="note-chip">${n}</span>`).join("")}</div>
+          <div class="note-box"><small>${t(DATA.ui.modal.sales)}</small><p>${t(w.salesNote)}</p></div>
           <div class="note-box"><small>${t(DATA.ui.modal.task)}</small><p>${t(w.taskNote)}</p></div>
-          <div class="note-box"><small>${t(DATA.ui.modal.spec)}</small><p style="font-family:var(--font-mono); font-size:0.76rem">${w.spec}</p></div>
+          <div class="note-box"><small>${t(DATA.ui.modal.spec)}</small><p style="font-family:var(--font-mono); font-size:0.74rem">${w.spec}</p></div>
           <div class="note-box"><small>${t(DATA.ui.modal.custom)}</small><p>${w.custom}</p></div>
+          <a href="${w.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-store-link">
+            ${t(DATA.ui.modal.liveLink)}
+          </a>
         </div>
       </div>
     `);
-    const range = document.getElementById("baRange");
-    const slider = document.getElementById("baSlider");
-    range?.addEventListener("input", () => slider.style.setProperty("--pos", `${range.value}%`));
   }
 
   /* --------------------------------------------------------------------------
@@ -440,20 +406,27 @@
       return;
     }
 
-    const filterBtn = e.target.closest("[data-filter]");
-    if (filterBtn) {
-      activeFilter = filterBtn.dataset.filter;
+    const themeBtn = e.target.closest("[data-theme]");
+    if (themeBtn) {
+      activeTheme = themeBtn.dataset.theme;
       renderFilters();
       renderWorks();
       return;
     }
 
-    const custBtn = e.target.closest("[data-ck]");
-    if (custBtn) {
-      custState[custBtn.dataset.ck] = custBtn.dataset.cv;
-      const stage = document.getElementById("miniCustStage");
-      if (stage) stage.innerHTML = buildClipartSvg();
-      custBtn.parentElement.querySelectorAll(".cust-btn").forEach((b) => b.classList.toggle("is-active", b === custBtn));
+    const yearBtn = e.target.closest("[data-year]");
+    if (yearBtn) {
+      activeYear = yearBtn.dataset.year;
+      renderFilters();
+      renderWorks();
+      return;
+    }
+
+    const swapThumb = e.target.closest("[data-swap-img]");
+    if (swapThumb) {
+      const mainImg = document.getElementById("modalMainImg");
+      if (mainImg) mainImg.src = swapThumb.dataset.swapImg;
+      swapThumb.parentElement.querySelectorAll(".modal-thumb").forEach((b) => b.classList.toggle("is-active", b === swapThumb));
       return;
     }
 
