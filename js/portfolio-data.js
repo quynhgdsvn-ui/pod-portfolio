@@ -124,12 +124,14 @@ window.PORTFOLIO_DATA = {
     { id: "family-tree-3d", src: "assets/images/real/tree3d-main.png", title: "3D Inflated Family Ornament", note: "2025 · 9K+/mo" },
     { id: "licked-love-mug", src: "assets/images/real/paw-mug-main.png", title: "We Licked & Love You Mug", note: "2026 · 7K+/mo" },
     { id: "love-forever-suncatcher", src: "assets/images/real/suncatcher-main.png", title: "2-Layer Couple Suncatcher", note: "2025 · 5K+/mo" },
+    { id: "best-mom-mug", src: "assets/images/real/paw-mom-mug-main.jpg", title: "Best Mom To Me Mug", note: "2026 · 3K+/mo" },
     { id: "metal-wallet", src: "assets/images/real/wallet-main.png", title: "Art Deco Metal Wallet", note: "2026 · Best-Seller" },
     { id: "besties-glass", src: "assets/images/real/besties-main.jpg", title: "Besties Glass Ornament", note: "2025 · 4K+/mo" }
   ],
   marqueeRow2: [
     { id: "best-dad-tumbler", src: "assets/images/real/paw-tumbler-life.png", title: "40oz Insulated Tumbler", note: "UV Print · 1–6 Dogs" },
     { id: "family-tree-3d", src: "assets/images/real/tree3d-friends.png", title: "Friends 3D Ornament", note: "Faux-3D · Up to 15" },
+    { id: "best-mom-mug", src: "assets/images/real/paw-mom-mug-alt.png", title: "A Girl & Her Dog Mug", note: "Woman/Man · 1–4 Dogs" },
     { id: "metal-wallet", src: "assets/images/real/wallet-life.png", title: "Vintage Wallet Lifestyle", note: "4 Artworks · Name" },
     { id: "love-forever-suncatcher", src: "assets/images/real/suncatcher-detail.png", title: "Wood + Acrylic 2-Layer", note: "6mm Laser Cut" },
     { id: "licked-love-mug", src: "assets/images/real/paw-mug-life.png", title: "Dog Dad Ceramic Mug", note: "100+ Breeds" },
@@ -203,6 +205,30 @@ window.PORTFOLIO_DATA = {
       },
       spec: "11oz & 15oz Ceramic Mug · 300 DPI Dye Sublimation",
       custom: "1–4 Dogs · ~100 Illustrated Breeds · Custom Names"
+    },
+    {
+      id: "best-mom-mug",
+      year: "2026",
+      theme: "pet",
+      store: "Pawsionate",
+      badge: "3K+ / mo · 4.93★",
+      title: { vi: "Best Mom To Me — Coffee Mug", en: "Best Mom To Me — Coffee Mug" },
+      liveUrl: "https://pawsionate.com/collections/trending-feature/products/best-mom-to-me-personalized-custom-coffee-mug?variant=51670433890626",
+      gallery: [
+        "assets/images/real/paw-mom-mug-main.jpg",
+        "assets/images/real/paw-mom-mug-alt.png"
+      ],
+      notes: ["3K+ sold/mo", "Woman / Man Builder", "1–4 Dogs"],
+      salesNote: {
+        vi: "3K+ lượt mua/tháng · 4.93★ (5.059+ reviews) · Trending trên Pawsionate",
+        en: "3K+ bought/month · 4.93★ (5,059+ reviews) · Trending on Pawsionate"
+      },
+      taskNote: {
+        vi: "Bố cục typography distressed (Red / Pink), hệ nhân vật 3D Woman & Man ngồi cùng 1–4 chó & mockup lifestyle.",
+        en: "Distressed Red/Pink quote layout, modular 3D Woman & Man character builder with 1–4 dogs & cozy lifestyle mockups."
+      },
+      spec: "11oz & 15oz Ceramic Mug · 300 DPI Dye Sublimation",
+      custom: "Woman (35 Hairs) / Man (29 Hairs) · Red/Pink · 1–4 Dogs"
     },
     {
       id: "metal-wallet",
